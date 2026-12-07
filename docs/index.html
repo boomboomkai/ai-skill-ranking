@@ -3,153 +3,1518 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GitHub AI Skill 排行榜</title>
+<title>GitHub AI Skill 排行榜 — Agent Skills 索引與趨勢年鑑</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a ranked reference for people choosing skills
-   IDEA a chart desk at night: one big ranked bar chart, then a filterable ledger
-   PICTURE Top 15 horizontal bars coloured by category, with a category-share strip
-   COLOUR plum-black ground, white ink, rose accent for #1, dusk + category tints
-   TYPE Inter Tight 300 large + Inter / Noto Sans TC
-   LAYOUT title + figures across the top, chart full width; ledger below with chips; phone stacks */
-:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--line:#3a2a42;--ink:#fff;--mute:#c6b8cf;--rose:#ff8fa3;--dusk:#8f7aa8}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font:300 clamp(32px,5vw,52px)/1.08 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-h1 b{font-weight:700}
-h2{font:600 24px/1.2 "Inter Tight","Noto Sans TC",sans-serif;margin:0 0 6px}
-p{margin:0 0 12px;max-width:68ch;color:var(--mute)}
-.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px}
-.fg{border-top:1px solid var(--line);padding-top:8px}
-.fg b{display:block;font:300 clamp(28px,3.4vw,40px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
-.fg span{font-size:13px;color:var(--mute)}
-.chart{display:grid;gap:6px}
-.row{display:grid;grid-template-columns:2.2em minmax(9em,15em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
-.rk{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
-.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nm a{color:var(--ink);text-decoration:none}.nm a:hover{text-decoration:underline}
-.track{height:22px;background:#2a1b31;border-radius:3px;overflow:hidden}
-.bar{height:100%;border-radius:3px;transform-origin:left;animation:grow .8s ease-out both}
-.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-@keyframes grow{from{transform:scaleX(0)}}
-@media(prefers-reduced-motion:reduce){.bar{animation:none}}
-.strip{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:22px 0 10px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
-.legend i,.chip i,.tag i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}
-.ledger{background:var(--panel)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;align-items:center}
-.chip{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:22px;padding:0 14px;min-height:44px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip:focus-visible,#q:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
-#q{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 12px;min-height:44px;flex:1 1 14em;max-width:22em}
-.grp{margin-bottom:28px}
-.grp h3{font:600 19px/1.3 "Inter Tight","Noto Sans TC",sans-serif;margin:0 0 4px;display:flex;align-items:center;gap:10px}
-.grp h3 i{width:14px;height:14px;border-radius:3px}
-.grp>p{font-size:14px;margin-bottom:10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:baseline}
-.card .r{font:600 13px Inter;color:var(--mute);font-variant-numeric:tabular-nums}
-.card a{color:var(--ink);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.card a:hover{text-decoration:underline}
-.card .s{font-size:14px;white-space:nowrap;color:var(--rose);font-variant-numeric:tabular-nums}
-.card p{grid-column:2/4;font-size:14px;margin:0;color:var(--mute)}
-.empty{color:var(--mute);padding:20px 0}
-.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
-.meth ol,.meth ul{margin:0;padding-left:1.2em;color:var(--mute);font-size:15px}
-.meth li{margin-bottom:6px}
-code{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
-.note{font-size:13px;color:var(--mute)}
-@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.row{grid-template-columns:1.6em minmax(0,1fr) 4.2em;row-gap:2px}.row .track{grid-column:2/4;grid-row:2}.row .val{grid-row:1;grid-column:3}}
+/* ==========================================================================
+   設計理念：溫暖紙感編輯部年鑑（Warm Editorial Index）
+   - 擺脫深紫黑 AI 儀表板樣板，回歸高可讀性的紙張與油墨層次
+   - 標題使用思源宋體建立出版物溫度；正文與帳冊使用思源黑體與等寬數字
+   - 雙瀏覽模式（分類帳冊 / 總榜順讀），眼球垂直掃描，閱讀長列表毫不費力
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --paper: #f7f4ee;
+  --paper-soft: #f0ebe1;
+  --surface: #ffffff;
+  --surface-hover: #fcfaf6;
+  --ink: #1e1c18;
+  --ink-2: #575248;
+  --ink-3: #857e71;
+  --rule: #e3dccf;
+  --rule-strong: #cfc6b5;
+  --accent: #b8422a;
+  --accent-soft: #f6e7e2;
+  --accent-ink: #8f301d;
+  --code-bg: #eee8dc;
+  --shadow-sm: 0 1px 2px rgba(30, 28, 24, 0.04);
+  --shadow-md: 0 6px 20px rgba(30, 28, 24, 0.06);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --display: "Instrument Serif", "Noto Serif TC", Georgia, serif;
+  --sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171614;
+  --paper-soft: #201e1b;
+  --surface: #22201d;
+  --surface-hover: #292622;
+  --ink: #efeae0;
+  --ink-2: #b8b1a3;
+  --ink-3: #857f73;
+  --rule: #322f2a;
+  --rule-strong: #47433b;
+  --accent: #e06d53;
+  --accent-soft: rgba(224, 109, 83, 0.14);
+  --accent-ink: #f3957f;
+  --code-bg: #2c2924;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 36px);
+}
+
+/* ---------- 頂部期刊眉標 ---------- */
+.topbar {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink-2);
+  transition: color 0.15s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.theme-btn {
+  appearance: none;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.theme-btn:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+
+/* ---------- 報頭主視覺 (Masthead) ---------- */
+.masthead {
+  padding: clamp(36px, 5.5vw, 58px) 0 clamp(28px, 4vw, 42px);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.masthead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 44px);
+  align-items: end;
+}
+
+.kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(28px, 3.5vw, 40px);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.lead {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  margin: 0;
+  max-width: 54ch;
+}
+
+.lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.stat-val {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+/* ---------- 區塊共通標題 ---------- */
+.section {
+  padding: clamp(36px, 5vw, 56px) 0;
+}
+
+.section + .section {
+  border-top: 1px solid var(--rule);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.section-head h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.25;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.section-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+/* ---------- 總榜 Top 15 編輯部榜單 ---------- */
+.top15-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.top15-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.t15-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1.7fr) minmax(100px, 0.75fr) 82px;
+  gap: 16px;
+  align-items: center;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.14s ease;
+}
+
+.t15-row:last-child {
+  border-bottom: none;
+}
+
+.t15-row:hover {
+  background: var(--surface-hover);
+}
+
+.t15-rank {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.t15-row.is-top3 .t15-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.t15-row.is-first .t15-rank {
+  background: var(--accent);
+  color: #fff;
+}
+
+.t15-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.t15-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.t15-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.t15-repo {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.t15-link:hover .t15-repo {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.t15-owner {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+}
+
+.t15-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--paper-soft);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.t15-bar-wrap {
+  height: 10px;
+  background: var(--paper-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.t15-bar {
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left;
+  animation: barGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t15-bar { animation: none; }
+}
+
+.t15-stars {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- 分類星數佔比條 ---------- */
+.share-box {
+  margin-top: 22px;
+  padding: 18px 20px;
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+
+.share-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.share-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.share-hint {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.share-strip {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+
+.share-seg {
+  height: 100%;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.share-seg:hover {
+  opacity: 0.82;
+}
+
+.share-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.legend-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.legend-item:hover {
+  color: var(--accent);
+}
+
+.legend-pct {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+/* ---------- 完整目錄與吸頂工具列 ---------- */
+.directory-section {
+  padding-top: clamp(32px, 5vw, 52px);
+}
+
+.sticky-controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 14px 0;
+  margin-bottom: 24px;
+}
+
+.controls-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-3);
+  pointer-events: none;
+  font-size: 14px;
+}
+
+#q {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 36px;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#q::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#q::placeholder {
+  color: var(--ink-3);
+}
+
+#q:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-3);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.clear-btn.visible {
+  display: inline-flex;
+}
+
+.clear-btn:hover {
+  background: var(--paper-soft);
+  color: var(--ink);
+}
+
+.view-switch {
+  display: inline-flex;
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 2px;
+}
+
+.view-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.view-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.result-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.chip {
+  appearance: none;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.14s ease;
+}
+
+.chip:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.chip[aria-pressed="true"] .chip-num {
+  color: var(--paper);
+  opacity: 0.72;
+}
+
+.chip-num {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+/* ---------- 編輯部帳冊清單 (Ledger Rows) ---------- */
+.group-block {
+  margin-bottom: 36px;
+}
+
+.group-block:last-child {
+  margin-bottom: 0;
+}
+
+.group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.group-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.group-meta {
+  font-size: 13px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+}
+
+.group-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.ledger-table {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.ledger-item {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  align-items: start;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.14s ease;
+}
+
+.ledger-item:last-child {
+  border-bottom: none;
+}
+
+.ledger-item:hover {
+  background: var(--surface-hover);
+}
+
+.item-rank {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-3);
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.item-rank.top-badge {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.item-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.item-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.item-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.item-link:hover .item-name {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.item-owner {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.item-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: 72ch;
+}
+
+.item-desc code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: var(--code-bg);
+  color: var(--ink);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.item-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding-top: 1px;
+}
+
+.star-pill {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.star-icon {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.wk-delta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #2e7d52;
+  background: rgba(46, 125, 82, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+:root[data-theme="dark"] .wk-delta {
+  color: #6fd39c;
+  background: rgba(111, 211, 156, 0.14);
+}
+
+.copy-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.copy-btn:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+  background: var(--paper-soft);
+}
+
+.copy-btn.copied {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+mark {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 56px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius-md);
+  color: var(--ink-2);
+}
+
+.empty-state button {
+  margin-top: 12px;
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* ---------- 方法論與安全提醒 (Colophon) ---------- */
+.colophon {
+  background: var(--paper-soft);
+  border-top: 1px solid var(--rule);
+}
+
+.safety-banner {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.safety-banner strong {
+  color: var(--ink);
+}
+
+.meth-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.meth-col h3 {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.meth-col ul,
+.meth-col ol {
+  margin: 0;
+  padding-left: 1.25em;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.75;
+}
+
+.meth-col li {
+  margin-bottom: 6px;
+}
+
+.meth-col code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: var(--code-bg);
+  color: var(--ink);
+  padding: 1px 5px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 20px 0 36px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.back-top {
+  text-decoration: none;
+  color: var(--ink-2);
+}
+
+.back-top:hover {
+  color: var(--accent);
+}
+
+/* ---------- 響應式微調 ---------- */
+@media (max-width: 860px) {
+  .masthead-grid {
+    grid-template-columns: 1fr;
+  }
+  .meth-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .t15-row {
+    grid-template-columns: 36px minmax(0, 1fr) 76px;
+    gap: 6px 12px;
+    padding: 12px 14px;
+  }
+  .t15-bar-wrap {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    height: 7px;
+  }
+  .t15-stars {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats {
+    gap: 12px;
+  }
+  .ledger-item {
+    grid-template-columns: 38px minmax(0, 1fr);
+    padding: 14px;
+    gap: 8px 10px;
+  }
+  .item-aside {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 4px;
+  }
+  .result-count {
+    width: 100%;
+    margin-left: 0;
+  }
+  .nav-links {
+    display: none;
+  }
+}
 </style>
 </head>
-<body>
-<section class="band"><div class="wrap">
-  <div class="top">
-    <div>
-      <h1>GitHub 上最受歡迎的 <b>AI Skill</b>：工程方法論與設計類領跑</h1>
-      <p>依 GitHub 星數排名的 Agent Skills（SKILL.md 格式，適用 Claude Code、Codex、Cursor、Gemini CLI 等）。共收錄 <span id="nAll"></span> 個專案，分成 <span id="nCat"></span> 類。資料抓取於 2026 年 12 月 7 日。</p>
+<body id="top">
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="eyebrow">
+      <span class="eyebrow-dot" aria-hidden="true"></span>
+      <span>GitHub Agent Skills Index</span>
+      <span>·</span>
+      <span>2026 年 12 月 7 日 更新</span>
     </div>
-    <div class="figs" id="figs"></div>
+    <div class="topbar-right">
+      <nav class="nav-links" aria-label="頁面導覽">
+        <a href="#top15">總榜前 15</a>
+        <a href="#directory">完整目錄</a>
+        <a href="#methodology">收錄方法</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色主題">
+        <span id="themeIcon">◐</span>
+        <span id="themeText">夜間模式</span>
+      </button>
+    </div>
   </div>
-  <h2>總榜前 15 名</h2>
-  <p class="note">長條顏色代表分類，數字為 GitHub 星數。</p>
-  <div class="chart" id="chart"></div>
-  <div class="strip" id="strip" aria-hidden="true"></div>
-  <div class="legend" id="legend"></div>
-  <p class="note" style="margin-top:8px">上方色條：各分類收錄專案的星數總和佔比。</p>
-</div></section>
+</header>
 
-<section class="band ledger"><div class="wrap">
-  <h2>分類排行榜</h2>
-  <p>點選分類篩選，或搜尋專案名稱與功能。每類內依星數排序，左側數字為總榜名次。</p>
-  <div class="tools" id="tools"><input id="q" type="search" placeholder="搜尋，例如：簡報、資安、memory" aria-label="搜尋 Skill"></div>
-  <div id="list"></div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>排行榜怎麼做、怎麼維護</h2>
-  <div class="meth">
-    <div><h3>收錄標準</h3><ul>
-      <li>專案本身就是 Agent Skill、Skill 合集，或 Skill 的規範、安裝工具、精選清單。</li>
-      <li>排除只是「提到 skill」的一般 AI 應用（例如聊天客戶端、SaaS 樣板、履歷工具）。</li>
-      <li>一個專案只歸入一個主分類，以它最主要的用途為準。</li>
-    </ul></div>
-    <div><h3>資料來源</h3><ol>
-      <li>用 GitHub 搜尋：<code>claude skills</code>、<code>agent skills</code>、<code>topic:claude-skills</code>、<code>topic:agent-skills</code>、<code>SKILL.md</code>。</li>
-      <li>依星數排序、去重，再人工分類並撰寫功能說明。</li>
-      <li>指令範例：<code>gh search repos "agent skills" --sort stars --limit 100</code></li>
-    </ol></div>
-    <div><h3>建議的更新節奏</h3><ul>
-      <li>每週重抓一次星數，觀察「週增星數」比總星數更能看出新趨勢。</li>
-      <li>新專案先進「待分類」，確認含 SKILL.md 後再上榜。</li>
-      <li>星數只代表熱度，不代表品質；安裝前先讀 SKILL.md 與腳本，第三方 Skill 可用 SkillSpector 之類的工具掃描。</li>
-    </ul></div>
+<section class="masthead">
+  <div class="wrap masthead-grid">
+    <div>
+      <p class="kicker">AGENT SKILLS 生態觀測</p>
+      <h1>GitHub 最受歡迎的 <em>AI Skill</em>：<br>工程方法論與設計品味領跑</h1>
+      <p class="lead">
+        依 GitHub 星數整理的 Agent Skills 排行榜（適用 Claude Code、Codex、Cursor、Gemini CLI 等支援 <code>SKILL.md</code> 的工具）。共收錄 <strong id="nAll"></strong> 個專案、劃分為 <strong id="nCat"></strong> 個領域，方便快速比對與挑選。
+      </p>
+    </div>
+    <div class="stats" id="figs"></div>
   </div>
-</div></section>
+</section>
+
+<section class="section" id="top15">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>總榜前 15 名</h2>
+        <p class="section-sub">最受開發者關注的代表性 Skill 專案，點擊專案名可直接前往 GitHub。</p>
+      </div>
+    </div>
+
+    <div class="top15-card">
+      <ol class="top15-list" id="chart"></ol>
+    </div>
+
+    <div class="share-box">
+      <div class="share-head">
+        <span class="share-title">各分類星數佔比</span>
+        <span class="share-hint">點選任一分類色塊或名稱，可直接跳至下方篩選</span>
+      </div>
+      <div class="share-strip" id="strip" role="presentation"></div>
+      <div class="share-legend" id="legend"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section directory-section" id="directory">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>完整收錄目錄</h2>
+        <p class="section-sub">可依「分類」分組探索，或切換「總榜順讀」從第 1 名一路瀏覽。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-controls">
+    <div class="wrap">
+      <div class="controls-top">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="q" type="search" placeholder="搜尋名稱、作者或用途（如：簡報、資安、memory）" aria-label="搜尋 Skill">
+          <button id="clearQ" class="clear-btn" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+
+        <div class="view-switch" role="group" aria-label="檢視模式">
+          <button class="view-btn" type="button" data-view="grouped" aria-pressed="true">依分類檢視</button>
+          <button class="view-btn" type="button" data-view="ranked" aria-pressed="false">總榜順讀</button>
+        </div>
+
+        <span class="result-count" id="resultCount"></span>
+      </div>
+
+      <div class="cat-filter-row" id="tools" role="group" aria-label="分類篩選"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="section colophon" id="methodology">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>收錄標準與維護方式</h2>
+        <p class="section-sub">讓榜單保持乾淨、具參考價值的整理原則。</p>
+      </div>
+    </div>
+
+    <div class="safety-banner">
+      <strong>使用前提醒：</strong>星數反映的是社群熱度，不等同於程式碼品質或安全性。安裝任何第三方 Skill 前，建議先閱讀其 <code>SKILL.md</code> 與內含腳本，必要時可先以安全掃描工具檢查。
+    </div>
+
+    <div class="meth-grid">
+      <div class="meth-col">
+        <h3>收錄標準</h3>
+        <ul>
+          <li>專案本身即為 Agent Skill、Skill 合集，或相關格式規範、安裝工具與精選清單。</li>
+          <li>排除僅在介紹中提及 skill 的一般 AI 應用（如聊天介面、SaaS 樣板、履歷網站）。</li>
+          <li>每個專案僅歸入一個主分類，以最核心的應用場景為準。</li>
+        </ul>
+      </div>
+      <div class="meth-col">
+        <h3>資料來源與整理</h3>
+        <ol>
+          <li>透過 GitHub 搜尋 <code>claude skills</code>、<code>agent skills</code>、<code>topic:claude-skills</code>、<code>topic:agent-skills</code> 與 <code>SKILL.md</code>。</li>
+          <li>依星數排序並去重，再人工核對分類與撰寫繁體中文說明。</li>
+          <li>查詢指令範例：<code>gh search repos "agent skills" --sort stars --limit 100</code></li>
+        </ol>
+      </div>
+      <div class="meth-col">
+        <h3>建議的更新節奏</h3>
+        <ul>
+          <li>每週重新抓取一次星數，搭配歷史紀錄觀察「週增星數」，更能看出新竄起的工具。</li>
+          <li>新發現的專案先放入待審清單，確認具備實質 <code>SKILL.md</code> 內容後再正式收錄。</li>
+          <li>持續淘汰已封存或與 Agent Skill 生態脫節的專案。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>GitHub AI Skill 排行榜 · 資料快照 2026 年 12 月 7 日</span>
+    <a class="back-top" href="#top">回到頂部 ↑</a>
+  </footer>
+</div>
 
 <script>
 {
-const C={"eng": ["軟體工程與開發流程", "讓 coding agent 按照紀律寫程式：規劃、TDD、Code Review、QA。", "#ff8fa3"], "design": ["UI 設計與前端品味", "避免「AI 味」的頁面，給 agent 設計詞彙、審美與檢查流程。", "#f6c177"], "diagram": ["圖表、架構圖與視覺說明", "把程式碼、想法或計畫畫成可互動的圖。", "#9ccfd8"], "media": ["簡報、影片與多媒體", "產出投影片、宣傳影片、動畫與社群圖文。", "#c4a7e7"], "write": ["寫作與提示詞", "去除 AI 寫作痕跡、改寫文字、撰寫 prompt。", "#eb9fd6"], "biz": ["行銷、產品與職涯", "行銷、SEO、產品管理、求職與社群經營。", "#a3d977"], "research": ["研究與科學", "科學分析、自動化研究、跨平台資訊蒐集。", "#7fb4ff"], "know": ["記憶與知識轉 Skill", "跨對話記憶、筆記軟體，或把書與文件轉成 Skill。", "#e0def4"], "persona": ["人物思維蒸餾", "把某個人的思考方式、決策習慣萃取成 Skill（中文圈熱門）。", "#ffb38a"], "sec": ["資安與逆向工程", "安全稽核、漏洞獵捕、紅隊與 Skill 本身的安全掃描。", "#ff6b6b"], "domain": ["其他專業領域", "交易、遊戲開發、辦公文件等特定領域。", "#b8a68f"], "hub": ["官方、規範與 Skill 合集", "官方 Skill 庫、格式規範、安裝工具與大型精選清單。", "#8f7aa8"]};
-const D=[["mattpocock/skills", 341345, "eng", "TypeScript 名師 Matt Pocock 的實戰工程 Skill，直接取自他自己的 .agents 目錄。"], ["obra/superpowers", 333979, "eng", "最紅的 Skill 框架：腦力激盪→寫計畫→TDD→子代理執行→Code Review 的完整開發方法論。"], ["affaan-m/ECC", 317774, "eng", "Agent 效能優化系統：Skill、直覺規則、記憶、資安與研究優先的開發流程。"], ["multica-ai/andrej-karpathy-skills", 239021, "eng", "依 Andrej Karpathy 對 LLM 寫程式的觀察整理成單一 CLAUDE.md，改善 Claude Code 行為。"], ["DietrichGebert/ponytail", 206026, "eng", "讓 agent 像「最懶的資深工程師」：能不寫的程式就不寫，減少過度設計。"], ["anthropics/skills", 205183, "hub", "Anthropic 官方 Skill 庫：Word、Excel、PPT、PDF 處理、前端設計、Skill 建立器等範例。"], ["nextlevelbuilder/ui-ux-pro-max-skill", 159986, "design", "UI/UX 設計智慧 Skill：跨平台的配色、字型、版面與元件規範。"], ["Graphify-Labs/graphify", 157863, "diagram", "把程式庫連同文件、SQL 結構、設定與 PDF 轉成可查詢的知識圖譜。"], ["garrytan/gstack", 142727, "eng", "Y Combinator 總裁 Garry Tan 的出貨流程：審查、QA、危險指令防護、附證據的 PR。"], ["Leonxlnx/taste-skill", 126450, "design", "給 coding agent「品味」：美術方向、參考圖與瀏覽器實測，避免千篇一律的 AI 頁面。"], ["JuliusBrussee/caveman", 125275, "eng", "「原始人說話」：讓 agent 回答更短、省 token，附本機代理伺服器。"], ["addyosmani/agent-skills", 123095, "eng", "Google 工程師 Addy Osmani 的正式環境等級工程 Skill：規格、測試、效能、發佈。"], ["pbakaus/impeccable", 123081, "design", "設計詞彙集：polish、bolder 調整風格，critique、audit 審查，抓出 AI 生成的粗糙設計。"], ["thedotmack/claude-mem", 122030, "know", "跨對話的持久記憶：記錄 agent 做過的事、用 AI 壓縮，下次自動帶入相關脈絡。"], ["tt-a1i/archify", 104626, "diagram", "把想法、計畫或整個程式庫變成互動圖表或一頁式解答，含 10 種圖與架構診斷。"], ["heygen-com/hyperframes", 96720, "media", "HeyGen 開源的 AI 影片編輯：用 Claude Code / Codex 剪輯素材或重製影片。"], ["Egonex-AI/Understand-Anything", 95674, "diagram", "把任意程式碼轉成可探索、可搜尋、可提問的互動知識圖譜。"], ["career-ops-hq/career-ops", 86882, "biz", "AI 求職代理：掃描職缺、依履歷 1–5 分評分、客製化 ATS 履歷。"], ["OpenMontageInc/OpenMontage", 85952, "media", "代理式影片製作系統：12 條製作流程、100+ 工具、700+ Skill 與製作知識。"], ["cloudflare/security-audit-skill", 82828, "sec", "Cloudflare 出品：多階段安全稽核，產出經獨立驗證、機器可讀的漏洞報告。"], ["mvanhorn/last30days-skill", 81506, "research", "研究任一主題最近 30 天的討論：Reddit、X、YouTube、TikTok、HN、Polymarket 等。"], ["ComposioHQ/awesome-claude-skills", 81145, "hub", "最大的 Claude Skills 精選清單之一，含資源與工具連結。"], ["cathrynlavery/diagram-design", 79971, "diagram", "編輯風格的圖表設計，54 種圖表類型，跨 Claude Code、Codex、Cursor 等使用。"], ["blader/humanizer", 77748, "write", "去除文字中 AI 生成痕跡（套話、過度排比、空洞形容），讓文章更像人寫的。"], ["Nutlope/hallmark", 67876, "design", "反 AI 粗糙感的設計 Skill，適用 Claude Code、Cursor、Codex。"], ["ayghri/i-have-adhd", 64983, "eng", "讓 agent 先講結論、不把答案埋在長篇大論裡，ADHD 友善的輸出格式。"], ["coreyhaines31/marketingskills", 64804, "biz", "行銷 Skill 合集：轉換率優化、文案、SEO、數據分析與成長工程。"], ["emilkowalski/skills", 63300, "design", "知名設計工程師 Emil Kowalski 的 Skill：動畫、互動細節與介面打磨。"], ["Imbad0202/academic-research-skills", 59851, "research", "學術研究全流程：研究→撰寫→審查→修訂→定稿。"], ["K-Dense-AI/scientific-agent-skills", 59760, "research", "把 agent 變成 AI 科學家：177+ 個科學 Skill，涵蓋生資、化學、統計與論文寫作。"], ["hesreallyhim/awesome-claude-code", 59527, "hub", "Claude Code 資源精選：Skill、指令、Hook、工作流程與工具。"], ["obsidianmd/obsidian-skills", 56827, "know", "Obsidian 官方：教 agent 使用 Markdown、Bases、JSON Canvas 等開放格式。"], ["VoltAgent/awesome-openclaw-skills", 54144, "hub", "從 OpenClaw 官方 Skill 註冊表篩選分類的 5,400+ 個 Skill。"], ["sickn33/agentic-awesome-skills", 50944, "hub", "3,000+ 個可重用 Skill，附本機目錄搜尋與安裝工具。"], ["anthropics/claude-plugins-official", 49323, "hub", "Anthropic 官方維護的 Claude Code 外掛目錄，收錄高品質外掛與 Skill。"], ["zhaoxuya520/reverse-skill", 45855, "sec", "逆向工程／授權滲透測試／資安研究的 Skill 路由包。"], ["wshobson/agents", 43291, "eng", "大型外掛集：子代理、Skill、指令，涵蓋各語言開發、維運與架構。"], ["vercel-labs/skills", 42596, "hub", "開放的 Skill 安裝工具：`npx skills` 一行安裝到各家 agent。"], ["Donchitos/Claude-Code-Game-Studios", 42362, "domain", "把 Claude Code 變成遊戲工作室：49 個代理、75 個工作流程 Skill。"], ["github/awesome-copilot", 41892, "hub", "GitHub 官方社群：Copilot 的指令、代理、Skill 與設定集。"], ["alchaincyf/nuwa-skill", 39889, "persona", "女媧.skill：蒸餾任何人的思維方式，包括心智模型、決策捷思與表達風格。"], ["virgiliojr94/book-to-skill", 39840, "know", "把書與文件轉成結構化、按需載入的 Skill，用於學習與應用知識。"], ["VoltAgent/awesome-agent-skills", 37867, "hub", "1,000+ 個來自官方團隊與社群的 Skill，跨 Claude Code、Codex、Gemini CLI。"], ["mukul975/Anthropic-Cybersecurity-Skills", 37238, "sec", "817 個結構化資安 Skill，對應 MITRE ATT&CK、NIST CSF 等 6 個框架。"], ["elementalsouls/Claude-BugHunter", 35953, "sec", "漏洞獵捕與紅隊 Skill 包：85 個 Skill、16 個指令、681 個已揭露報告模式。"], ["vercel-labs/agent-skills", 35556, "hub", "Vercel 官方 Skill：React／Next.js 最佳實務、網頁設計規範、部署。"], ["AgriciDaniel/claude-seo", 34961, "biz", "全方位 SEO Skill：29 個子 Skill、20 個子代理，涵蓋技術 SEO、結構化資料、GEO。"], ["mksglu/context-mode", 34936, "know", "把工具輸出留在 context 之外的本機外掛，用 SQLite 全文檢索按需取回。"], ["davila7/claude-code-templates", 34864, "hub", "Claude Code 元件註冊表與 CLI：代理、指令、Skill、Hook、MCP 一次安裝。"], ["zarazhangrui/frontend-slides", 33937, "media", "用 coding agent 的前端能力做出漂亮的網頁簡報。"], ["alchaincyf/huashu-design", 31757, "design", "花叔設計：一句話產出網頁、App 原型、宣傳圖、小紅書圖文、PPTX，含 92 種風格庫。"], ["alirezarezvani/claude-skills", 30995, "hub", "410+ 個 Skill 與 120+ 個代理，涵蓋工程、行銷、產品、法遵等職能。"], ["op7418/guizang-ppt-skill", 30957, "media", "歸藏的 HTML 簡報 Skill：雜誌風與瑞士風版型、配圖提示詞、社群封面。"], ["wheresryan22/anatomy", 30655, "diagram", "產生機械與複雜系統的精細互動等角剖面插圖。"], ["NVIDIA/SkillSpector", 29007, "sec", "NVIDIA 出品的 Skill 安全掃描器：偵測惡意模式、提示注入、資料外洩風險。"], ["phuryn/pm-skills", 28566, "biz", "產品經理 Skill 市集：100+ 個 Skill，從探索、策略、執行到上市與成長。"], ["OthmanAdi/planning-with-files", 28404, "eng", "用 Markdown 檔案做持久規劃：長任務不怕中斷，清除對話後也能接續。"], ["JimLiu/baoyu-skills", 28259, "media", "寶玉的內容創作 Skill：文章配圖、封面、小紅書圖卡、多平台發文。"], ["agentskills/agentskills", 27937, "hub", "Agent Skills 開放標準的規範與文件（SKILL.md 格式的官方定義）。"], ["titanwings/distilly", 27043, "persona", "Distilly（原同事.skill）：把同事或任何人的思考方式蒸餾成可重用 Skill。"], ["heydamir/unslop", 27004, "design", "把「vibe coding」出來、很有 AI 感的介面，改成經過設計的介面。"], ["lemomo-ai/lemo-opuscar", 26398, "media", "用程式碼做的電影風格工具箱：99 種現成風格，可自訂。"], ["google/skills", 25700, "hub", "Google 官方 Skill：Google 產品與技術（Cloud、Firebase、Gemini API 等）。"], ["google/elephant-goldfish-model", 25525, "eng", "Google 開源：讓 agent 協助設計與審查軟體架構的外掛。"], ["Vincentwei1021/video-shotcraft", 25407, "media", "用 Remotion 做電影感產品宣傳片：124 張鏡頭配方卡、150 種動態預覽。"], ["op7418/Humanizer-zh", 24476, "write", "Humanizer 的中文版，去除中文文本的 AI 味。"], ["latent-spaces/brag", 23600, "media", "一個指令把剛做好的專案變成可分享的發表短影片。"], ["KKKKhazix/khazix-skills", 22830, "write", "數字生命卡茲克的 Skill 合集：目標定義、寫作風格、內容分析等。"], ["teng-lin/notebooklm-py", 20510, "research", "NotebookLM 的非官方 Python API 與 Skill，程式化操作筆記本、來源與語音摘要。"], ["wanshuiyin/Auto-claude-code-research-in-sleep", 20503, "research", "ARIS：睡覺時自動做 ML 研究，跨模型互審、發想點子、跑實驗。"], ["microsoft/SkillOpt", 19682, "hub", "微軟研究：依執行軌跡自動優化自然語言 Skill 的文字空間優化器。"], ["muratcankoylan/Agent-Skills-for-Context-Engineering", 18493, "eng", "Context engineering 與多代理架構的 Skill 集，用於打造正式環境的 agent 系統。"], ["janestreet/agent_skills", 17302, "eng", "Jane Street 公開的 agent Skill（OCaml 與內部工程實務）。"], ["google-labs-code/stitch-skills", 16992, "design", "搭配 Google Stitch MCP 的 UI 設計 Skill 庫。"], ["nidhinjs/prompt-master", 16655, "write", "替任何 AI 工具寫出精準的提示詞，減少來回修改浪費的 token。"], ["travisvn/awesome-claude-skills", 16024, "hub", "Claude Skills 精選清單，偏重 Claude Code 工作流程。"], ["yusufkaraaslan/Skill_Seekers", 15421, "know", "把文件網站、GitHub 專案與 PDF 自動轉成 Claude Skill，並偵測內容衝突。"], ["Orchestra-Research/AI-Research-SKILLs", 15059, "research", "AI 研究與工程 Skill 庫：訓練、微調、評測、推論部署。"], ["jakubkrehel/skills", 13697, "design", "幫助打造精緻介面的 Skill 合集。"], ["gamedev-skills/awesome-gamedev-agent-skills", 13681, "domain", "79 個遊戲開發 Skill：Godot、Unity、Unreal、Roblox、three.js、Phaser 等。"], ["kangarooking/cangjie-skill", 13597, "know", "倉頡.skill：把書、長影片、Podcast 蒸餾成可執行的 Skill。"], ["Jeffallan/claude-skills", 12619, "eng", "72 個全端開發專業 Skill，讓 Claude Code 成為各技術棧的結對夥伴。"], ["Jakeschincariol/instagram-agent-skill", 12423, "biz", "13 個經營 Instagram 的 Skill：Reels 鉤子公式、爆款研究、文案檢查。"], ["SnailSploit/Claude-Red", 11955, "sec", "攻擊型資安 Skill 庫，每個 Skill 皆為結構化 SKILL.md。"], ["chuspeeism/dashi-ppt-skill", 11584, "media", "產生可在瀏覽器編輯的簡報，多種主題，可匯出 HTML、PDF、PPTX。"], ["nicobailon/visual-explainer", 11574, "diagram", "產生 HTML 頁面或投影片，用於圖解、Diff 審查、計畫稽核與專案回顧。"], ["Jakeschincariol/day-trader-skill", 11208, "domain", "11 個當沖 Skill：掃描大量 K 線、追蹤新聞、進出場時機與交易回放。"], ["Agents365-ai/drawio-skill", 11156, "diagram", "把自然語言、Terraform／K8s、SQL、OpenAPI 等轉成可編輯的 draw.io 圖。"], ["alchaincyf/zhangxuefeng-skill", 10877, "persona", "張雪峰.skill：升學志願、考研與職涯規劃的思維框架（由女媧.skill 生成）。"], ["kaomei/stickman-video-director", 10232, "media", "把腳本變成火柴人動畫影片，適合無露臉 YouTube、Shorts、TikTok。"], ["tradermonty/claude-trading-skills", 10088, "domain", "股票投資 Skill：市場分析、技術圖表、經濟日曆、選股器。"], ["zenstory-ai/oh-story-claudecode", 9202, "write", "網路小說寫作 Skill 包：掃榜、拆文、大綱、連載、伏筆追蹤、去 AI 味。"], ["ScrapeCreators/social-media-research-skills", 8956, "research", "社群研究：異常爆紅貼文、留言挖掘、競品拆解、廣告庫與趨勢。"], ["SimoneAvogadro/android-reverse-engineering-skill", 8869, "sec", "支援 Android App 逆向工程的 Claude Code Skill。"], ["danyuchn/asd-ste100-skill", 7215, "write", "用 ASD-STE100 簡化技術英文規則，改寫含糊的英文指令。"], ["alchaincyf/darwin-skill", 7183, "hub", "達爾文.skill：自動評估→改進→測試→保留或回滾，讓 Skill 持續進化。"], ["SawyerHood/dev-browser", 6769, "eng", "讓 agent 能操作網頁瀏覽器，做前端測試與網頁操作。"]].sort((a,b)=>b[1]-a[1]).map((d,i)=>({n:d[0],s:d[1],c:d[2],d:d[3],r:i+1}));
-const $=id=>document.getElementById(id);
-const fmt=n=>n>=10000?(n/10000).toFixed(n>=100000?0:1)+" 萬":n.toLocaleString();
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const desc=s=>esc(s).replace(/`(.*?)`/g,"<code>$1</code>");
-const keys=Object.keys(C);
-const sums=keys.map(k=>({k,t:D.filter(d=>d.c==k).reduce((a,d)=>a+d.s,0),n:D.filter(d=>d.c==k).length})).sort((a,b)=>b.t-a.t);
-const total=sums.reduce((a,x)=>a+x.t,0);
-$("nAll").textContent=D.length;$("nCat").textContent=keys.length;
-$("figs").innerHTML=[
- [fmt(D[0].s),"第 1 名 "+D[0].n.split("/")[1]+" 的星數"],
- [C[sums[0].k][0].replace(/與.*/,""),"星數總和最高的分類"],
- [D.filter(d=>d.s>=100000).length+" 個","星數破 10 萬的 Skill 專案"]
-].map(f=>`<div class="fg"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("");
-const max=D[0].s;
-$("chart").innerHTML=D.slice(0,15).map(d=>`<div class="row"><span class="rk">${d.r}</span><span class="nm"><a href="https://github.com/${esc(d.n)}" title="${esc(d.n)}">${esc(d.n)}</a></span><span class="track"><span class="bar" style="display:block;width:${(d.s/max*100).toFixed(1)}%;background:${C[d.c][2]};animation-delay:${d.r*40}ms"></span></span><span class="val">${d.s.toLocaleString()}</span></div>`).join("");
-$("strip").innerHTML=sums.map(x=>`<span style="width:${x.t/total*100}%;background:${C[x.k][2]}" title="${esc(C[x.k][0])}"></span>`).join("");
-$("legend").innerHTML=sums.map(x=>`<span><i style="background:${C[x.k][2]}"></i>${esc(C[x.k][0])} ${Math.round(x.t/total*100)}%</span>`).join("");
-let cur="all";
-try{cur=localStorage.getItem("skcat")||"all"}catch(e){}
-if(cur!="all"&&!C[cur])cur="all";
-const tools=$("tools");
-tools.insertAdjacentHTML("beforeend",`<button class="chip" data-k="all">全部</button>`+sums.map(x=>`<button class="chip" data-k="${x.k}"><i style="background:${C[x.k][2]}"></i>${esc(C[x.k][0])} · ${x.n}</button>`).join(""));
-const render=()=>{
- const q=$("q").value.trim().toLowerCase();
- for(const b of tools.querySelectorAll(".chip"))b.setAttribute("aria-pressed",b.dataset.k==cur);
- const html=sums.filter(x=>cur=="all"||x.k==cur).map(x=>{
-  const items=D.filter(d=>d.c==x.k&&(!q||(d.n+d.d).toLowerCase().includes(q)));
-  if(!items.length)return"";
-  return `<div class="grp"><h3><i style="background:${C[x.k][2]}"></i>${esc(C[x.k][0])}</h3><p>${esc(C[x.k][1])}</p><div class="cards">${items.map(d=>`<div class="card"><span class="r">#${d.r}</span><a href="https://github.com/${esc(d.n)}">${esc(d.n)}</a><span class="s">★ ${fmt(d.s)}</span><p>${desc(d.d)}</p></div>`).join("")}</div></div>`;
- }).join("");
- $("list").innerHTML=html||`<p class="empty">找不到符合「${esc(q)}」的 Skill。</p>`;
+const C = {"eng": ["軟體工程與開發流程", "讓 coding agent 按照紀律寫程式：規劃、TDD、Code Review、QA。", "#ff8fa3"], "design": ["UI 設計與前端品味", "避免「AI 味」的頁面，給 agent 設計詞彙、審美與檢查流程。", "#f6c177"], "diagram": ["圖表、架構圖與視覺說明", "把程式碼、想法或計畫畫成可互動的圖。", "#9ccfd8"], "media": ["簡報、影片與多媒體", "產出投影片、宣傳影片、動畫與社群圖文。", "#c4a7e7"], "write": ["寫作與提示詞", "去除 AI 寫作痕跡、改寫文字、撰寫 prompt。", "#eb9fd6"], "biz": ["行銷、產品與職涯", "行銷、SEO、產品管理、求職與社群經營。", "#a3d977"], "research": ["研究與科學", "科學分析、自動化研究、跨平台資訊蒐集。", "#7fb4ff"], "know": ["記憶與知識轉 Skill", "跨對話記憶、筆記軟體，或把書與文件轉成 Skill。", "#e0def4"], "persona": ["人物思維蒸餾", "把某個人的思考方式、決策習慣萃取成 Skill（中文圈熱門）。", "#ffb38a"], "sec": ["資安與逆向工程", "安全稽核、漏洞獵捕、紅隊與 Skill 本身的安全掃描。", "#ff6b6b"], "domain": ["其他專業領域", "交易、遊戲開發、辦公文件等特定領域。", "#b8a68f"], "hub": ["官方、規範與 Skill 合集", "官方 Skill 庫、格式規範、安裝工具與大型精選清單。", "#8f7aa8"]};
+const RAW = [["mattpocock/skills", 341345, "eng", "TypeScript 名師 Matt Pocock 的實戰工程 Skill，直接取自他自己的 .agents 目錄。"], ["obra/superpowers", 333979, "eng", "最紅的 Skill 框架：腦力激盪→寫計畫→TDD→子代理執行→Code Review 的完整開發方法論。"], ["affaan-m/ECC", 317774, "eng", "Agent 效能優化系統：Skill、直覺規則、記憶、資安與研究優先的開發流程。"], ["multica-ai/andrej-karpathy-skills", 239021, "eng", "依 Andrej Karpathy 對 LLM 寫程式的觀察整理成單一 CLAUDE.md，改善 Claude Code 行為。"], ["DietrichGebert/ponytail", 206026, "eng", "讓 agent 像「最懶的資深工程師」：能不寫的程式就不寫，減少過度設計。"], ["anthropics/skills", 205183, "hub", "Anthropic 官方 Skill 庫：Word、Excel、PPT、PDF 處理、前端設計、Skill 建立器等範例。"], ["nextlevelbuilder/ui-ux-pro-max-skill", 159986, "design", "UI/UX 設計智慧 Skill：跨平台的配色、字型、版面與元件規範。"], ["Graphify-Labs/graphify", 157863, "diagram", "把程式庫連同文件、SQL 結構、設定與 PDF 轉成可查詢的知識圖譜。"], ["garrytan/gstack", 142727, "eng", "Y Combinator 總裁 Garry Tan 的出貨流程：審查、QA、危險指令防護、附證據的 PR。"], ["Leonxlnx/taste-skill", 126450, "design", "給 coding agent「品味」：美術方向、參考圖與瀏覽器實測，避免千篇一律的 AI 頁面。"], ["JuliusBrussee/caveman", 125275, "eng", "「原始人說話」：讓 agent 回答更短、省 token，附本機代理伺服器。"], ["addyosmani/agent-skills", 123095, "eng", "Google 工程師 Addy Osmani 的正式環境等級工程 Skill：規格、測試、效能、發佈。"], ["pbakaus/impeccable", 123081, "design", "設計詞彙集：polish、bolder 調整風格，critique、audit 審查，抓出 AI 生成的粗糙設計。"], ["thedotmack/claude-mem", 122030, "know", "跨對話的持久記憶：記錄 agent 做過的事、用 AI 壓縮，下次自動帶入相關脈絡。"], ["tt-a1i/archify", 104626, "diagram", "把想法、計畫或整個程式庫變成互動圖表或一頁式解答，含 10 種圖與架構診斷。"], ["heygen-com/hyperframes", 96720, "media", "HeyGen 開源的 AI 影片編輯：用 Claude Code / Codex 剪輯素材或重製影片。"], ["Egonex-AI/Understand-Anything", 95674, "diagram", "把任意程式碼轉成可探索、可搜尋、可提問的互動知識圖譜。"], ["career-ops-hq/career-ops", 86882, "biz", "AI 求職代理：掃描職缺、依履歷 1–5 分評分、客製化 ATS 履歷。"], ["OpenMontageInc/OpenMontage", 85952, "media", "代理式影片製作系統：12 條製作流程、100+ 工具、700+ Skill 與製作知識。"], ["cloudflare/security-audit-skill", 82828, "sec", "Cloudflare 出品：多階段安全稽核，產出經獨立驗證、機器可讀的漏洞報告。"], ["mvanhorn/last30days-skill", 81506, "research", "研究任一主題最近 30 天的討論：Reddit、X、YouTube、TikTok、HN、Polymarket 等。"], ["ComposioHQ/awesome-claude-skills", 81145, "hub", "最大的 Claude Skills 精選清單之一，含資源與工具連結。"], ["cathrynlavery/diagram-design", 79971, "diagram", "編輯風格的圖表設計，54 種圖表類型，跨 Claude Code、Codex、Cursor 等使用。"], ["blader/humanizer", 77748, "write", "去除文字中 AI 生成痕跡（套話、過度排比、空洞形容），讓文章更像人寫的。"], ["Nutlope/hallmark", 67876, "design", "反 AI 粗糙感的設計 Skill，適用 Claude Code、Cursor、Codex。"], ["ayghri/i-have-adhd", 64983, "eng", "讓 agent 先講結論、不把答案埋在長篇大論裡，ADHD 友善的輸出格式。"], ["coreyhaines31/marketingskills", 64804, "biz", "行銷 Skill 合集：轉換率優化、文案、SEO、數據分析與成長工程。"], ["emilkowalski/skills", 63300, "design", "知名設計工程師 Emil Kowalski 的 Skill：動畫、互動細節與介面打磨。"], ["Imbad0202/academic-research-skills", 59851, "research", "學術研究全流程：研究→撰寫→審查→修訂→定稿。"], ["K-Dense-AI/scientific-agent-skills", 59760, "research", "把 agent 變成 AI 科學家：177+ 個科學 Skill，涵蓋生資、化學、統計與論文寫作。"], ["hesreallyhim/awesome-claude-code", 59527, "hub", "Claude Code 資源精選：Skill、指令、Hook、工作流程與工具。"], ["obsidianmd/obsidian-skills", 56827, "know", "Obsidian 官方：教 agent 使用 Markdown、Bases、JSON Canvas 等開放格式。"], ["VoltAgent/awesome-openclaw-skills", 54144, "hub", "從 OpenClaw 官方 Skill 註冊表篩選分類的 5,400+ 個 Skill。"], ["sickn33/agentic-awesome-skills", 50944, "hub", "3,000+ 個可重用 Skill，附本機目錄搜尋與安裝工具。"], ["anthropics/claude-plugins-official", 49323, "hub", "Anthropic 官方維護的 Claude Code 外掛目錄，收錄高品質外掛與 Skill。"], ["zhaoxuya520/reverse-skill", 45855, "sec", "逆向工程／授權滲透測試／資安研究的 Skill 路由包。"], ["wshobson/agents", 43291, "eng", "大型外掛集：子代理、Skill、指令，涵蓋各語言開發、維運與架構。"], ["vercel-labs/skills", 42596, "hub", "開放的 Skill 安裝工具：`npx skills` 一行安裝到各家 agent。"], ["Donchitos/Claude-Code-Game-Studios", 42362, "domain", "把 Claude Code 變成遊戲工作室：49 個代理、75 個工作流程 Skill。"], ["github/awesome-copilot", 41892, "hub", "GitHub 官方社群：Copilot 的指令、代理、Skill 與設定集。"], ["alchaincyf/nuwa-skill", 39889, "persona", "女媧.skill：蒸餾任何人的思維方式，包括心智模型、決策捷思與表達風格。"], ["virgiliojr94/book-to-skill", 39840, "know", "把書與文件轉成結構化、按需載入的 Skill，用於學習與應用知識。"], ["VoltAgent/awesome-agent-skills", 37867, "hub", "1,000+ 個來自官方團隊與社群的 Skill，跨 Claude Code、Codex、Gemini CLI。"], ["mukul975/Anthropic-Cybersecurity-Skills", 37238, "sec", "817 個結構化資安 Skill，對應 MITRE ATT&CK、NIST CSF 等 6 個框架。"], ["elementalsouls/Claude-BugHunter", 35953, "sec", "漏洞獵捕與紅隊 Skill 包：85 個 Skill、16 個指令、681 個已揭露報告模式。"], ["vercel-labs/agent-skills", 35556, "hub", "Vercel 官方 Skill：React／Next.js 最佳實務、網頁設計規範、部署。"], ["AgriciDaniel/claude-seo", 34961, "biz", "全方位 SEO Skill：29 個子 Skill、20 個子代理，涵蓋技術 SEO、結構化資料、GEO。"], ["mksglu/context-mode", 34936, "know", "把工具輸出留在 context 之外的本機外掛，用 SQLite 全文檢索按需取回。"], ["davila7/claude-code-templates", 34864, "hub", "Claude Code 元件註冊表與 CLI：代理、指令、Skill、Hook、MCP 一次安裝。"], ["zarazhangrui/frontend-slides", 33937, "media", "用 coding agent 的前端能力做出漂亮的網頁簡報。"], ["alchaincyf/huashu-design", 31757, "design", "花叔設計：一句話產出網頁、App 原型、宣傳圖、小紅書圖文、PPTX，含 92 種風格庫。"], ["alirezarezvani/claude-skills", 30995, "hub", "410+ 個 Skill 與 120+ 個代理，涵蓋工程、行銷、產品、法遵等職能。"], ["op7418/guizang-ppt-skill", 30957, "media", "歸藏的 HTML 簡報 Skill：雜誌風與瑞士風版型、配圖提示詞、社群封面。"], ["wheresryan22/anatomy", 30655, "diagram", "產生機械與複雜系統的精細互動等角剖面插圖。"], ["NVIDIA/SkillSpector", 29007, "sec", "NVIDIA 出品的 Skill 安全掃描器：偵測惡意模式、提示注入、資料外洩風險。"], ["phuryn/pm-skills", 28566, "biz", "產品經理 Skill 市集：100+ 個 Skill，從探索、策略、執行到上市與成長。"], ["OthmanAdi/planning-with-files", 28404, "eng", "用 Markdown 檔案做持久規劃：長任務不怕中斷，清除對話後也能接續。"], ["JimLiu/baoyu-skills", 28259, "media", "寶玉的內容創作 Skill：文章配圖、封面、小紅書圖卡、多平台發文。"], ["agentskills/agentskills", 27937, "hub", "Agent Skills 開放標準的規範與文件（SKILL.md 格式的官方定義）。"], ["titanwings/distilly", 27043, "persona", "Distilly（原同事.skill）：把同事或任何人的思考方式蒸餾成可重用 Skill。"], ["heydamir/unslop", 27004, "design", "把「vibe coding」出來、很有 AI 感的介面，改成經過設計的介面。"], ["lemomo-ai/lemo-opuscar", 26398, "media", "用程式碼做的電影風格工具箱：99 種現成風格，可自訂。"], ["google/skills", 25700, "hub", "Google 官方 Skill：Google 產品與技術（Cloud、Firebase、Gemini API 等）。"], ["google/elephant-goldfish-model", 25525, "eng", "Google 開源：讓 agent 協助設計與審查軟體架構的外掛。"], ["Vincentwei1021/video-shotcraft", 25407, "media", "用 Remotion 做電影感產品宣傳片：124 張鏡頭配方卡、150 種動態預覽。"], ["op7418/Humanizer-zh", 24476, "write", "Humanizer 的中文版，去除中文文本的 AI 味。"], ["latent-spaces/brag", 23600, "media", "一個指令把剛做好的專案變成可分享的發表短影片。"], ["KKKKhazix/khazix-skills", 22830, "write", "數字生命卡茲克的 Skill 合集：目標定義、寫作風格、內容分析等。"], ["teng-lin/notebooklm-py", 20510, "research", "NotebookLM 的非官方 Python API 與 Skill，程式化操作筆記本、來源與語音摘要。"], ["wanshuiyin/Auto-claude-code-research-in-sleep", 20503, "research", "ARIS：睡覺時自動做 ML 研究，跨模型互審、發想點子、跑實驗。"], ["microsoft/SkillOpt", 19682, "hub", "微軟研究：依執行軌跡自動優化自然語言 Skill 的文字空間優化器。"], ["muratcankoylan/Agent-Skills-for-Context-Engineering", 18493, "eng", "Context engineering 與多代理架構的 Skill 集，用於打造正式環境的 agent 系統。"], ["janestreet/agent_skills", 17302, "eng", "Jane Street 公開的 agent Skill（OCaml 與內部工程實務）。"], ["google-labs-code/stitch-skills", 16992, "design", "搭配 Google Stitch MCP 的 UI 設計 Skill 庫。"], ["nidhinjs/prompt-master", 16655, "write", "替任何 AI 工具寫出精準的提示詞，減少來回修改浪費的 token。"], ["travisvn/awesome-claude-skills", 16024, "hub", "Claude Skills 精選清單，偏重 Claude Code 工作流程。"], ["yusufkaraaslan/Skill_Seekers", 15421, "know", "把文件網站、GitHub 專案與 PDF 自動轉成 Claude Skill，並偵測內容衝突。"], ["Orchestra-Research/AI-Research-SKILLs", 15059, "research", "AI 研究與工程 Skill 庫：訓練、微調、評測、推論部署。"], ["jakubkrehel/skills", 13697, "design", "幫助打造精緻介面的 Skill 合集。"], ["gamedev-skills/awesome-gamedev-agent-skills", 13681, "domain", "79 個遊戲開發 Skill：Godot、Unity、Unreal、Roblox、three.js、Phaser 等。"], ["kangarooking/cangjie-skill", 13597, "know", "倉頡.skill：把書、長影片、Podcast 蒸餾成可執行的 Skill。"], ["Jeffallan/claude-skills", 12619, "eng", "72 個全端開發專業 Skill，讓 Claude Code 成為各技術棧的結對夥伴。"], ["Jakeschincariol/instagram-agent-skill", 12423, "biz", "13 個經營 Instagram 的 Skill：Reels 鉤子公式、爆款研究、文案檢查。"], ["SnailSploit/Claude-Red", 11955, "sec", "攻擊型資安 Skill 庫，每個 Skill 皆為結構化 SKILL.md。"], ["chuspeeism/dashi-ppt-skill", 11584, "media", "產生可在瀏覽器編輯的簡報，多種主題，可匯出 HTML、PDF、PPTX。"], ["nicobailon/visual-explainer", 11574, "diagram", "產生 HTML 頁面或投影片，用於圖解、Diff 審查、計畫稽核與專案回顧。"], ["Jakeschincariol/day-trader-skill", 11208, "domain", "11 個當沖 Skill：掃描大量 K 線、追蹤新聞、進出場時機與交易回放。"], ["Agents365-ai/drawio-skill", 11156, "diagram", "把自然語言、Terraform／K8s、SQL、OpenAPI 等轉成可編輯的 draw.io 圖。"], ["alchaincyf/zhangxuefeng-skill", 10877, "persona", "張雪峰.skill：升學志願、考研與職涯規劃的思維框架（由女媧.skill 生成）。"], ["kaomei/stickman-video-director", 10232, "media", "把腳本變成火柴人動畫影片，適合無露臉 YouTube、Shorts、TikTok。"], ["tradermonty/claude-trading-skills", 10088, "domain", "股票投資 Skill：市場分析、技術圖表、經濟日曆、選股器。"], ["zenstory-ai/oh-story-claudecode", 9202, "write", "網路小說寫作 Skill 包：掃榜、拆文、大綱、連載、伏筆追蹤、去 AI 味。"], ["ScrapeCreators/social-media-research-skills", 8956, "research", "社群研究：異常爆紅貼文、留言挖掘、競品拆解、廣告庫與趨勢。"], ["SimoneAvogadro/android-reverse-engineering-skill", 8869, "sec", "支援 Android App 逆向工程的 Claude Code Skill。"], ["danyuchn/asd-ste100-skill", 7215, "write", "用 ASD-STE100 簡化技術英文規則，改寫含糊的英文指令。"], ["alchaincyf/darwin-skill", 7183, "hub", "達爾文.skill：自動評估→改進→測試→保留或回滾，讓 Skill 持續進化。"], ["SawyerHood/dev-browser", 6769, "eng", "讓 agent 能操作網頁瀏覽器，做前端測試與網頁操作。"]];
+const WK = {};
+
+// 針對紙感主題重新校準的沉穩印刷色票（保留分類識別度，但不刺眼）
+const INK_PALETTE = {
+  eng:      "#b8422a", // 陶紅
+  design:   "#c58328", // 暖琥珀
+  diagram:  "#2b7a8c", // 靛青
+  media:    "#7c5295", // 紫檀
+  write:    "#a94b76", // 胭脂梅
+  biz:      "#4c8451", // 松針綠
+  research: "#3565a8", // 普魯士藍
+  know:     "#63668f", // 墨藍灰
+  persona:  "#c66638", // 赭橙
+  sec:      "#b33238", // 印章紅
+  domain:   "#867252", // 古銅褐
+  hub:      "#5a6570"  // 板岩灰
 };
-tools.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;try{localStorage.setItem("skcat",cur)}catch(err){}render()});
-$("q").addEventListener("input",render);
+
+const D = RAW
+  .slice()
+  .sort((a, b) => b[1] - a[1])
+  .map((d, i) => {
+    const parts = d[0].split("/");
+    return {
+      full: d[0],
+      owner: parts[0] || "",
+      repo: parts[1] || d[0],
+      s: d[1],
+      c: d[2],
+      d: d[3],
+      r: i + 1,
+      wk: typeof WK[d[0]] === "number" ? WK[d[0]] : null
+    };
+  });
+
+const $ = id => document.getElementById(id);
+const colorOf = k => INK_PALETTE[k] || (C[k] && C[k][2]) || "#666";
+const fmt = n => n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1) + " 萬" : n.toLocaleString();
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const highlight = (text, q) => {
+  const safe = esc(text);
+  if (!q) return safe;
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+  return safe.replace(re, "<mark>$1</mark>");
+};
+
+const renderDesc = (text, q) => {
+  // 先將反引號程式碼段保護起來，再做搜尋高亮
+  const tokens = [];
+  const marked = String(text).replace(/`([^`]+)`/g, (_, code) => {
+    tokens.push(code);
+    return `\u0000CODE${tokens.length - 1}\u0000`;
+  });
+  let html = highlight(marked, q);
+  html = html.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => `<code>${esc(tokens[Number(idx)])}</code>`);
+  return html;
+};
+
+const keys = Object.keys(C);
+const sums = keys
+  .map(k => {
+    const list = D.filter(d => d.c === k);
+    return { k, t: list.reduce((a, d) => a + d.s, 0), n: list.length };
+  })
+  .sort((a, b) => b.t - a.t);
+const totalStars = sums.reduce((a, x) => a + x.t, 0);
+
+// 頁首數據
+$("nAll").textContent = D.length;
+$("nCat").textContent = keys.length;
+
+if (D.length) {
+  const over100k = D.filter(d => d.s >= 100000).length;
+  $("figs").innerHTML = [
+    [fmt(D[0].s), `榜首 ${D[0].repo} 星數`],
+    [C[sums[0].k][0].replace(/與.*/, ""), "星數佔比最高領域"],
+    [`${over100k} 個`, "星數破 10 萬專案"]
+  ].map(([v, l]) => `<div><span class="stat-val">${esc(v)}</span><span class="stat-label">${esc(l)}</span></div>`).join("");
+}
+
+// 總榜前 15 名
+const maxStars = D.length ? D[0].s : 1;
+$("chart").innerHTML = D.slice(0, 15).map(d => {
+  const pct = (d.s / maxStars * 100).toFixed(1);
+  const topClass = d.r === 1 ? " is-top3 is-first" : (d.r <= 3 ? " is-top3" : "");
+  const col = colorOf(d.c);
+  return `
+    <li class="t15-row${topClass}">
+      <span class="t15-rank">${String(d.r).padStart(2, "0")}</span>
+      <div class="t15-info">
+        <div class="t15-title-line">
+          <a class="t15-link" href="https://github.com/${esc(d.full)}" target="_blank" rel="noopener noreferrer">
+            <span class="t15-repo">${esc(d.repo)}</span>
+            <span class="t15-owner">${esc(d.owner)}</span>
+          </a>
+          <span class="cat-pill"><span class="cat-dot" style="background:${col}"></span>${esc(C[d.c][0])}</span>
+        </div>
+        <div class="t15-desc" title="${esc(d.d)}">${esc(d.d)}</div>
+      </div>
+      <div class="t15-bar-wrap" aria-hidden="true">
+        <div class="t15-bar" style="width:${pct}%;background:${col};animation-delay:${d.r * 28}ms"></div>
+      </div>
+      <div class="t15-stars">★ ${fmt(d.s)}</div>
+    </li>
+  `;
+}).join("");
+
+// 分類星數佔比條與可點擊圖例
+$("strip").innerHTML = sums.map(x => {
+  const pct = (x.t / totalStars * 100);
+  return `<div class="share-seg" data-jump="${x.k}" style="width:${pct.toFixed(2)}%;background:${colorOf(x.k)}" title="${esc(C[x.k][0])}：${Math.round(pct)}%（點擊篩選）"></div>`;
+}).join("");
+
+$("legend").innerHTML = sums.map(x => {
+  const pct = Math.round(x.t / totalStars * 100);
+  return `<button class="legend-item" type="button" data-jump="${x.k}"><span class="cat-dot" style="background:${colorOf(x.k)}"></span><span>${esc(C[x.k][0])}</span><span class="legend-pct">${pct}%</span></button>`;
+}).join("");
+
+// 狀態管理
+let curCat = "all";
+let curView = "grouped";
+try {
+  curCat = localStorage.getItem("skcat") || "all";
+  curView = localStorage.getItem("skview") || "grouped";
+} catch (e) {}
+if (curCat !== "all" && !C[curCat]) curCat = "all";
+if (curView !== "grouped" && curView !== "ranked") curView = "grouped";
+
+// 建立分類篩選按鈕
+const tools = $("tools");
+tools.innerHTML =
+  `<button class="chip" type="button" data-k="all"><span>全部</span><span class="chip-num">${D.length}</span></button>` +
+  sums.map(x => `<button class="chip" type="button" data-k="${x.k}"><span class="cat-dot" style="background:${colorOf(x.k)}"></span><span>${esc(C[x.k][0])}</span><span class="chip-num">${x.n}</span></button>`).join("");
+
+const renderRow = (d, q, showCatPill) => {
+  const col = colorOf(d.c);
+  const wkHtml = d.wk && d.wk > 0 ? `<span class="wk-delta">+${d.wk.toLocaleString()} / 週</span>` : "";
+  const catHtml = showCatPill ? `<span class="cat-pill"><span class="cat-dot" style="background:${col}"></span>${esc(C[d.c][0])}</span>` : "";
+  return `
+    <article class="ledger-item">
+      <div class="item-rank${d.r <= 10 ? " top-badge" : ""}">#${d.r}</div>
+      <div class="item-body">
+        <div class="item-header">
+          <a class="item-link" href="https://github.com/${esc(d.full)}" target="_blank" rel="noopener noreferrer">
+            <span class="item-name">${highlight(d.repo, q)}</span>
+            <span class="item-owner">${highlight(d.owner, q)}</span>
+          </a>
+          ${catHtml}
+        </div>
+        <p class="item-desc">${renderDesc(d.d, q)}</p>
+      </div>
+      <div class="item-aside">
+        <span class="star-pill" title="${d.s.toLocaleString()} Stars"><span class="star-icon">★</span>${fmt(d.s)}</span>
+        ${wkHtml}
+        <button class="copy-btn" type="button" data-copy="${esc(d.full)}">複製名稱</button>
+      </div>
+    </article>
+  `;
+};
+
+const render = () => {
+  const qRaw = $("q").value.trim();
+  const q = qRaw.toLowerCase();
+  $("clearQ").classList.toggle("visible", qRaw.length > 0);
+
+  for (const b of tools.querySelectorAll(".chip")) {
+    b.setAttribute("aria-pressed", String(b.dataset.k === curCat));
+  }
+  for (const b of document.querySelectorAll(".view-btn")) {
+    b.setAttribute("aria-pressed", String(b.dataset.view === curView));
+  }
+
+  const matched = D.filter(d => {
+    if (curCat !== "all" && d.c !== curCat) return false;
+    if (!q) return true;
+    return (d.full + " " + d.d + " " + C[d.c][0]).toLowerCase().includes(q);
+  });
+
+  $("resultCount").textContent = `顯示 ${matched.length} / ${D.length} 個專案`;
+
+  if (!matched.length) {
+    $("list").innerHTML = `
+      <div class="empty-state">
+        <div>找不到符合「<strong>${esc(qRaw)}</strong>」的 Skill 專案。</div>
+        <button type="button" id="resetFilterBtn">重設篩選條件</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (curView === "ranked") {
+    $("list").innerHTML = `
+      <div class="ledger-table">
+        ${matched.map(d => renderRow(d, qRaw, curCat === "all")).join("")}
+      </div>
+    `;
+    return;
+  }
+
+  // 依分類分組檢視
+  const groupsHtml = sums
+    .filter(x => curCat === "all" || x.k === curCat)
+    .map(x => {
+      const items = matched.filter(d => d.c === x.k);
+      if (!items.length) return "";
+      return `
+        <div class="group-block">
+          <div class="group-head">
+            <h3 class="group-title">
+              <span class="group-swatch" style="background:${colorOf(x.k)}"></span>
+              <span>${esc(C[x.k][0])}</span>
+            </h3>
+            <span class="group-meta">${items.length} 個專案</span>
+          </div>
+          <p class="group-desc">${esc(C[x.k][1])}</p>
+          <div class="ledger-table">
+            ${items.map(d => renderRow(d, qRaw, false)).join("")}
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  $("list").innerHTML = groupsHtml;
+};
+
+// 事件綁定
+tools.addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  curCat = b.dataset.k;
+  try { localStorage.setItem("skcat", curCat); } catch (err) {}
+  render();
+});
+
+document.querySelector(".view-switch").addEventListener("click", e => {
+  const b = e.target.closest(".view-btn");
+  if (!b) return;
+  curView = b.dataset.view;
+  try { localStorage.setItem("skview", curView); } catch (err) {}
+  render();
+});
+
+const handleJump = e => {
+  const target = e.target.closest("[data-jump]");
+  if (!target) return;
+  curCat = target.dataset.jump;
+  try { localStorage.setItem("skcat", curCat); } catch (err) {}
+  render();
+  $("directory").scrollIntoView({ behavior: "smooth" });
+};
+$("strip").addEventListener("click", handleJump);
+$("legend").addEventListener("click", handleJump);
+
+$("q").addEventListener("input", render);
+$("clearQ").addEventListener("click", () => {
+  $("q").value = "";
+  $("q").focus();
+  render();
+});
+
+$("list").addEventListener("click", async e => {
+  if (e.target.id === "resetFilterBtn") {
+    $("q").value = "";
+    curCat = "all";
+    try { localStorage.setItem("skcat", "all"); } catch (err) {}
+    render();
+    return;
+  }
+  const btn = e.target.closest(".copy-btn");
+  if (!btn) return;
+  const text = btn.dataset.copy;
+  try {
+    await navigator.clipboard.writeText(text);
+    const old = btn.textContent;
+    btn.textContent = "已複製 ✓";
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.textContent = old;
+      btn.classList.remove("copied");
+    }, 1400);
+  } catch (err) {
+    // 備援選取
+    btn.textContent = text;
+  }
+});
+
+// 深淺色主題切換
+const applyTheme = theme => {
+  document.documentElement.dataset.theme = theme;
+  $("themeText").textContent = theme === "dark" ? "紙感淺色" : "夜間模式";
+  $("themeIcon").textContent = theme === "dark" ? "☀" : "☾";
+};
+
+let savedTheme = "light";
+try {
+  savedTheme = localStorage.getItem("sktheme") || "light";
+} catch (e) {}
+applyTheme(savedTheme);
+
+$("themeBtn").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("sktheme", next); } catch (err) {}
+});
+
 render();
 }
 </script>

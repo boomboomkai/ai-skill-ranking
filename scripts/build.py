@@ -43,19 +43,20 @@ def main():
     date_zh = f"{int(y)} 年 {int(m)} 月 {int(d)} 日"
 
     # 網頁
+    wk = week_change(stars)
     tpl = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
     C = {c["id"]: [c["name"], c["desc"], c["color"]] for c in cats}
     D = [[r["repo"], r["stars"], r["category"], r["desc"]] for r in rows]
     html = (
         tpl.replace("/*CATEGORIES*/{}", json.dumps(C, ensure_ascii=False))
         .replace("/*SKILLS*/[]", json.dumps(D, ensure_ascii=False))
+        .replace("/*WEEKLY*/{}", json.dumps(wk, ensure_ascii=False))
         .replace("/*DATE*/", date_zh)
     )
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "index.html").write_text(html, encoding="utf-8")
 
     # Markdown
-    wk = week_change(stars)
     total = sum(r["stars"] for r in rows)
     out = [
         "# GitHub AI Skill 排行榜\n",

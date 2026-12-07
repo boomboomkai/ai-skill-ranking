@@ -3,153 +3,1518 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GitHub AI Skill 排行榜</title>
+<title>GitHub AI Skill 排行榜 — Agent Skills 索引與趨勢年鑑</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a ranked reference for people choosing skills
-   IDEA a chart desk at night: one big ranked bar chart, then a filterable ledger
-   PICTURE Top 15 horizontal bars coloured by category, with a category-share strip
-   COLOUR plum-black ground, white ink, rose accent for #1, dusk + category tints
-   TYPE Inter Tight 300 large + Inter / Noto Sans TC
-   LAYOUT title + figures across the top, chart full width; ledger below with chips; phone stacks */
-:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--line:#3a2a42;--ink:#fff;--mute:#c6b8cf;--rose:#ff8fa3;--dusk:#8f7aa8}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font:300 clamp(32px,5vw,52px)/1.08 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-h1 b{font-weight:700}
-h2{font:600 24px/1.2 "Inter Tight","Noto Sans TC",sans-serif;margin:0 0 6px}
-p{margin:0 0 12px;max-width:68ch;color:var(--mute)}
-.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px}
-.fg{border-top:1px solid var(--line);padding-top:8px}
-.fg b{display:block;font:300 clamp(28px,3.4vw,40px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
-.fg span{font-size:13px;color:var(--mute)}
-.chart{display:grid;gap:6px}
-.row{display:grid;grid-template-columns:2.2em minmax(9em,15em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
-.rk{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
-.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nm a{color:var(--ink);text-decoration:none}.nm a:hover{text-decoration:underline}
-.track{height:22px;background:#2a1b31;border-radius:3px;overflow:hidden}
-.bar{height:100%;border-radius:3px;transform-origin:left;animation:grow .8s ease-out both}
-.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-@keyframes grow{from{transform:scaleX(0)}}
-@media(prefers-reduced-motion:reduce){.bar{animation:none}}
-.strip{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:22px 0 10px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
-.legend i,.chip i,.tag i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}
-.ledger{background:var(--panel)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;align-items:center}
-.chip{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:22px;padding:0 14px;min-height:44px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip:focus-visible,#q:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
-#q{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 12px;min-height:44px;flex:1 1 14em;max-width:22em}
-.grp{margin-bottom:28px}
-.grp h3{font:600 19px/1.3 "Inter Tight","Noto Sans TC",sans-serif;margin:0 0 4px;display:flex;align-items:center;gap:10px}
-.grp h3 i{width:14px;height:14px;border-radius:3px}
-.grp>p{font-size:14px;margin-bottom:10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:baseline}
-.card .r{font:600 13px Inter;color:var(--mute);font-variant-numeric:tabular-nums}
-.card a{color:var(--ink);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.card a:hover{text-decoration:underline}
-.card .s{font-size:14px;white-space:nowrap;color:var(--rose);font-variant-numeric:tabular-nums}
-.card p{grid-column:2/4;font-size:14px;margin:0;color:var(--mute)}
-.empty{color:var(--mute);padding:20px 0}
-.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
-.meth ol,.meth ul{margin:0;padding-left:1.2em;color:var(--mute);font-size:15px}
-.meth li{margin-bottom:6px}
-code{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
-.note{font-size:13px;color:var(--mute)}
-@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.row{grid-template-columns:1.6em minmax(0,1fr) 4.2em;row-gap:2px}.row .track{grid-column:2/4;grid-row:2}.row .val{grid-row:1;grid-column:3}}
+/* ==========================================================================
+   設計理念：溫暖紙感編輯部年鑑（Warm Editorial Index）
+   - 擺脫深紫黑 AI 儀表板樣板，回歸高可讀性的紙張與油墨層次
+   - 標題使用思源宋體建立出版物溫度；正文與帳冊使用思源黑體與等寬數字
+   - 雙瀏覽模式（分類帳冊 / 總榜順讀），眼球垂直掃描，閱讀長列表毫不費力
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --paper: #f7f4ee;
+  --paper-soft: #f0ebe1;
+  --surface: #ffffff;
+  --surface-hover: #fcfaf6;
+  --ink: #1e1c18;
+  --ink-2: #575248;
+  --ink-3: #857e71;
+  --rule: #e3dccf;
+  --rule-strong: #cfc6b5;
+  --accent: #b8422a;
+  --accent-soft: #f6e7e2;
+  --accent-ink: #8f301d;
+  --code-bg: #eee8dc;
+  --shadow-sm: 0 1px 2px rgba(30, 28, 24, 0.04);
+  --shadow-md: 0 6px 20px rgba(30, 28, 24, 0.06);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --display: "Instrument Serif", "Noto Serif TC", Georgia, serif;
+  --sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171614;
+  --paper-soft: #201e1b;
+  --surface: #22201d;
+  --surface-hover: #292622;
+  --ink: #efeae0;
+  --ink-2: #b8b1a3;
+  --ink-3: #857f73;
+  --rule: #322f2a;
+  --rule-strong: #47433b;
+  --accent: #e06d53;
+  --accent-soft: rgba(224, 109, 83, 0.14);
+  --accent-ink: #f3957f;
+  --code-bg: #2c2924;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 36px);
+}
+
+/* ---------- 頂部期刊眉標 ---------- */
+.topbar {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink-2);
+  transition: color 0.15s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.theme-btn {
+  appearance: none;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.theme-btn:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+
+/* ---------- 報頭主視覺 (Masthead) ---------- */
+.masthead {
+  padding: clamp(36px, 5.5vw, 58px) 0 clamp(28px, 4vw, 42px);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.masthead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 44px);
+  align-items: end;
+}
+
+.kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(28px, 3.5vw, 40px);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.lead {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  margin: 0;
+  max-width: 54ch;
+}
+
+.lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.stat-val {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+/* ---------- 區塊共通標題 ---------- */
+.section {
+  padding: clamp(36px, 5vw, 56px) 0;
+}
+
+.section + .section {
+  border-top: 1px solid var(--rule);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.section-head h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.25;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.section-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+/* ---------- 總榜 Top 15 編輯部榜單 ---------- */
+.top15-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.top15-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.t15-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1.7fr) minmax(100px, 0.75fr) 82px;
+  gap: 16px;
+  align-items: center;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.14s ease;
+}
+
+.t15-row:last-child {
+  border-bottom: none;
+}
+
+.t15-row:hover {
+  background: var(--surface-hover);
+}
+
+.t15-rank {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.t15-row.is-top3 .t15-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.t15-row.is-first .t15-rank {
+  background: var(--accent);
+  color: #fff;
+}
+
+.t15-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.t15-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.t15-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.t15-repo {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.t15-link:hover .t15-repo {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.t15-owner {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+}
+
+.t15-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--paper-soft);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.t15-bar-wrap {
+  height: 10px;
+  background: var(--paper-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.t15-bar {
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left;
+  animation: barGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t15-bar { animation: none; }
+}
+
+.t15-stars {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- 分類星數佔比條 ---------- */
+.share-box {
+  margin-top: 22px;
+  padding: 18px 20px;
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+
+.share-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.share-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.share-hint {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.share-strip {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+
+.share-seg {
+  height: 100%;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.share-seg:hover {
+  opacity: 0.82;
+}
+
+.share-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.legend-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.legend-item:hover {
+  color: var(--accent);
+}
+
+.legend-pct {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+/* ---------- 完整目錄與吸頂工具列 ---------- */
+.directory-section {
+  padding-top: clamp(32px, 5vw, 52px);
+}
+
+.sticky-controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 14px 0;
+  margin-bottom: 24px;
+}
+
+.controls-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-3);
+  pointer-events: none;
+  font-size: 14px;
+}
+
+#q {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 36px;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#q::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#q::placeholder {
+  color: var(--ink-3);
+}
+
+#q:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-3);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.clear-btn.visible {
+  display: inline-flex;
+}
+
+.clear-btn:hover {
+  background: var(--paper-soft);
+  color: var(--ink);
+}
+
+.view-switch {
+  display: inline-flex;
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 2px;
+}
+
+.view-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.view-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.result-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.chip {
+  appearance: none;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.14s ease;
+}
+
+.chip:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.chip[aria-pressed="true"] .chip-num {
+  color: var(--paper);
+  opacity: 0.72;
+}
+
+.chip-num {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+/* ---------- 編輯部帳冊清單 (Ledger Rows) ---------- */
+.group-block {
+  margin-bottom: 36px;
+}
+
+.group-block:last-child {
+  margin-bottom: 0;
+}
+
+.group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.group-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.group-meta {
+  font-size: 13px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+}
+
+.group-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.ledger-table {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.ledger-item {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  align-items: start;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.14s ease;
+}
+
+.ledger-item:last-child {
+  border-bottom: none;
+}
+
+.ledger-item:hover {
+  background: var(--surface-hover);
+}
+
+.item-rank {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-3);
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.item-rank.top-badge {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.item-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.item-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.item-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.item-link:hover .item-name {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.item-owner {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.item-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: 72ch;
+}
+
+.item-desc code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: var(--code-bg);
+  color: var(--ink);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.item-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding-top: 1px;
+}
+
+.star-pill {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.star-icon {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.wk-delta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #2e7d52;
+  background: rgba(46, 125, 82, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+:root[data-theme="dark"] .wk-delta {
+  color: #6fd39c;
+  background: rgba(111, 211, 156, 0.14);
+}
+
+.copy-btn {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.copy-btn:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+  background: var(--paper-soft);
+}
+
+.copy-btn.copied {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+mark {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 56px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius-md);
+  color: var(--ink-2);
+}
+
+.empty-state button {
+  margin-top: 12px;
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* ---------- 方法論與安全提醒 (Colophon) ---------- */
+.colophon {
+  background: var(--paper-soft);
+  border-top: 1px solid var(--rule);
+}
+
+.safety-banner {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.safety-banner strong {
+  color: var(--ink);
+}
+
+.meth-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.meth-col h3 {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.meth-col ul,
+.meth-col ol {
+  margin: 0;
+  padding-left: 1.25em;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.75;
+}
+
+.meth-col li {
+  margin-bottom: 6px;
+}
+
+.meth-col code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: var(--code-bg);
+  color: var(--ink);
+  padding: 1px 5px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 20px 0 36px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.back-top {
+  text-decoration: none;
+  color: var(--ink-2);
+}
+
+.back-top:hover {
+  color: var(--accent);
+}
+
+/* ---------- 響應式微調 ---------- */
+@media (max-width: 860px) {
+  .masthead-grid {
+    grid-template-columns: 1fr;
+  }
+  .meth-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .t15-row {
+    grid-template-columns: 36px minmax(0, 1fr) 76px;
+    gap: 6px 12px;
+    padding: 12px 14px;
+  }
+  .t15-bar-wrap {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    height: 7px;
+  }
+  .t15-stars {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats {
+    gap: 12px;
+  }
+  .ledger-item {
+    grid-template-columns: 38px minmax(0, 1fr);
+    padding: 14px;
+    gap: 8px 10px;
+  }
+  .item-aside {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 4px;
+  }
+  .result-count {
+    width: 100%;
+    margin-left: 0;
+  }
+  .nav-links {
+    display: none;
+  }
+}
 </style>
 </head>
-<body>
-<section class="band"><div class="wrap">
-  <div class="top">
-    <div>
-      <h1>GitHub 上最受歡迎的 <b>AI Skill</b>：工程方法論與設計類領跑</h1>
-      <p>依 GitHub 星數排名的 Agent Skills（SKILL.md 格式，適用 Claude Code、Codex、Cursor、Gemini CLI 等）。共收錄 <span id="nAll"></span> 個專案，分成 <span id="nCat"></span> 類。資料抓取於 /*DATE*/。</p>
+<body id="top">
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="eyebrow">
+      <span class="eyebrow-dot" aria-hidden="true"></span>
+      <span>GitHub Agent Skills Index</span>
+      <span>·</span>
+      <span>/*DATE*/ 更新</span>
     </div>
-    <div class="figs" id="figs"></div>
+    <div class="topbar-right">
+      <nav class="nav-links" aria-label="頁面導覽">
+        <a href="#top15">總榜前 15</a>
+        <a href="#directory">完整目錄</a>
+        <a href="#methodology">收錄方法</a>
+      </nav>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色主題">
+        <span id="themeIcon">◐</span>
+        <span id="themeText">夜間模式</span>
+      </button>
+    </div>
   </div>
-  <h2>總榜前 15 名</h2>
-  <p class="note">長條顏色代表分類，數字為 GitHub 星數。</p>
-  <div class="chart" id="chart"></div>
-  <div class="strip" id="strip" aria-hidden="true"></div>
-  <div class="legend" id="legend"></div>
-  <p class="note" style="margin-top:8px">上方色條：各分類收錄專案的星數總和佔比。</p>
-</div></section>
+</header>
 
-<section class="band ledger"><div class="wrap">
-  <h2>分類排行榜</h2>
-  <p>點選分類篩選，或搜尋專案名稱與功能。每類內依星數排序，左側數字為總榜名次。</p>
-  <div class="tools" id="tools"><input id="q" type="search" placeholder="搜尋，例如：簡報、資安、memory" aria-label="搜尋 Skill"></div>
-  <div id="list"></div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>排行榜怎麼做、怎麼維護</h2>
-  <div class="meth">
-    <div><h3>收錄標準</h3><ul>
-      <li>專案本身就是 Agent Skill、Skill 合集，或 Skill 的規範、安裝工具、精選清單。</li>
-      <li>排除只是「提到 skill」的一般 AI 應用（例如聊天客戶端、SaaS 樣板、履歷工具）。</li>
-      <li>一個專案只歸入一個主分類，以它最主要的用途為準。</li>
-    </ul></div>
-    <div><h3>資料來源</h3><ol>
-      <li>用 GitHub 搜尋：<code>claude skills</code>、<code>agent skills</code>、<code>topic:claude-skills</code>、<code>topic:agent-skills</code>、<code>SKILL.md</code>。</li>
-      <li>依星數排序、去重，再人工分類並撰寫功能說明。</li>
-      <li>指令範例：<code>gh search repos "agent skills" --sort stars --limit 100</code></li>
-    </ol></div>
-    <div><h3>建議的更新節奏</h3><ul>
-      <li>每週重抓一次星數，觀察「週增星數」比總星數更能看出新趨勢。</li>
-      <li>新專案先進「待分類」，確認含 SKILL.md 後再上榜。</li>
-      <li>星數只代表熱度，不代表品質；安裝前先讀 SKILL.md 與腳本，第三方 Skill 可用 SkillSpector 之類的工具掃描。</li>
-    </ul></div>
+<section class="masthead">
+  <div class="wrap masthead-grid">
+    <div>
+      <p class="kicker">AGENT SKILLS 生態觀測</p>
+      <h1>GitHub 最受歡迎的 <em>AI Skill</em>：<br>工程方法論與設計品味領跑</h1>
+      <p class="lead">
+        依 GitHub 星數整理的 Agent Skills 排行榜（適用 Claude Code、Codex、Cursor、Gemini CLI 等支援 <code>SKILL.md</code> 的工具）。共收錄 <strong id="nAll"></strong> 個專案、劃分為 <strong id="nCat"></strong> 個領域，方便快速比對與挑選。
+      </p>
+    </div>
+    <div class="stats" id="figs"></div>
   </div>
-</div></section>
+</section>
+
+<section class="section" id="top15">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>總榜前 15 名</h2>
+        <p class="section-sub">最受開發者關注的代表性 Skill 專案，點擊專案名可直接前往 GitHub。</p>
+      </div>
+    </div>
+
+    <div class="top15-card">
+      <ol class="top15-list" id="chart"></ol>
+    </div>
+
+    <div class="share-box">
+      <div class="share-head">
+        <span class="share-title">各分類星數佔比</span>
+        <span class="share-hint">點選任一分類色塊或名稱，可直接跳至下方篩選</span>
+      </div>
+      <div class="share-strip" id="strip" role="presentation"></div>
+      <div class="share-legend" id="legend"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section directory-section" id="directory">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>完整收錄目錄</h2>
+        <p class="section-sub">可依「分類」分組探索，或切換「總榜順讀」從第 1 名一路瀏覽。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-controls">
+    <div class="wrap">
+      <div class="controls-top">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="q" type="search" placeholder="搜尋名稱、作者或用途（如：簡報、資安、memory）" aria-label="搜尋 Skill">
+          <button id="clearQ" class="clear-btn" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+
+        <div class="view-switch" role="group" aria-label="檢視模式">
+          <button class="view-btn" type="button" data-view="grouped" aria-pressed="true">依分類檢視</button>
+          <button class="view-btn" type="button" data-view="ranked" aria-pressed="false">總榜順讀</button>
+        </div>
+
+        <span class="result-count" id="resultCount"></span>
+      </div>
+
+      <div class="cat-filter-row" id="tools" role="group" aria-label="分類篩選"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="section colophon" id="methodology">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>收錄標準與維護方式</h2>
+        <p class="section-sub">讓榜單保持乾淨、具參考價值的整理原則。</p>
+      </div>
+    </div>
+
+    <div class="safety-banner">
+      <strong>使用前提醒：</strong>星數反映的是社群熱度，不等同於程式碼品質或安全性。安裝任何第三方 Skill 前，建議先閱讀其 <code>SKILL.md</code> 與內含腳本，必要時可先以安全掃描工具檢查。
+    </div>
+
+    <div class="meth-grid">
+      <div class="meth-col">
+        <h3>收錄標準</h3>
+        <ul>
+          <li>專案本身即為 Agent Skill、Skill 合集，或相關格式規範、安裝工具與精選清單。</li>
+          <li>排除僅在介紹中提及 skill 的一般 AI 應用（如聊天介面、SaaS 樣板、履歷網站）。</li>
+          <li>每個專案僅歸入一個主分類，以最核心的應用場景為準。</li>
+        </ul>
+      </div>
+      <div class="meth-col">
+        <h3>資料來源與整理</h3>
+        <ol>
+          <li>透過 GitHub 搜尋 <code>claude skills</code>、<code>agent skills</code>、<code>topic:claude-skills</code>、<code>topic:agent-skills</code> 與 <code>SKILL.md</code>。</li>
+          <li>依星數排序並去重，再人工核對分類與撰寫繁體中文說明。</li>
+          <li>查詢指令範例：<code>gh search repos "agent skills" --sort stars --limit 100</code></li>
+        </ol>
+      </div>
+      <div class="meth-col">
+        <h3>建議的更新節奏</h3>
+        <ul>
+          <li>每週重新抓取一次星數，搭配歷史紀錄觀察「週增星數」，更能看出新竄起的工具。</li>
+          <li>新發現的專案先放入待審清單，確認具備實質 <code>SKILL.md</code> 內容後再正式收錄。</li>
+          <li>持續淘汰已封存或與 Agent Skill 生態脫節的專案。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>GitHub AI Skill 排行榜 · 資料快照 /*DATE*/</span>
+    <a class="back-top" href="#top">回到頂部 ↑</a>
+  </footer>
+</div>
 
 <script>
 {
-const C=/*CATEGORIES*/{};
-const D=/*SKILLS*/[].sort((a,b)=>b[1]-a[1]).map((d,i)=>({n:d[0],s:d[1],c:d[2],d:d[3],r:i+1}));
-const $=id=>document.getElementById(id);
-const fmt=n=>n>=10000?(n/10000).toFixed(n>=100000?0:1)+" 萬":n.toLocaleString();
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const desc=s=>esc(s).replace(/`(.*?)`/g,"<code>$1</code>");
-const keys=Object.keys(C);
-const sums=keys.map(k=>({k,t:D.filter(d=>d.c==k).reduce((a,d)=>a+d.s,0),n:D.filter(d=>d.c==k).length})).sort((a,b)=>b.t-a.t);
-const total=sums.reduce((a,x)=>a+x.t,0);
-$("nAll").textContent=D.length;$("nCat").textContent=keys.length;
-$("figs").innerHTML=[
- [fmt(D[0].s),"第 1 名 "+D[0].n.split("/")[1]+" 的星數"],
- [C[sums[0].k][0].replace(/與.*/,""),"星數總和最高的分類"],
- [D.filter(d=>d.s>=100000).length+" 個","星數破 10 萬的 Skill 專案"]
-].map(f=>`<div class="fg"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("");
-const max=D[0].s;
-$("chart").innerHTML=D.slice(0,15).map(d=>`<div class="row"><span class="rk">${d.r}</span><span class="nm"><a href="https://github.com/${esc(d.n)}" title="${esc(d.n)}">${esc(d.n)}</a></span><span class="track"><span class="bar" style="display:block;width:${(d.s/max*100).toFixed(1)}%;background:${C[d.c][2]};animation-delay:${d.r*40}ms"></span></span><span class="val">${d.s.toLocaleString()}</span></div>`).join("");
-$("strip").innerHTML=sums.map(x=>`<span style="width:${x.t/total*100}%;background:${C[x.k][2]}" title="${esc(C[x.k][0])}"></span>`).join("");
-$("legend").innerHTML=sums.map(x=>`<span><i style="background:${C[x.k][2]}"></i>${esc(C[x.k][0])} ${Math.round(x.t/total*100)}%</span>`).join("");
-let cur="all";
-try{cur=localStorage.getItem("skcat")||"all"}catch(e){}
-if(cur!="all"&&!C[cur])cur="all";
-const tools=$("tools");
-tools.insertAdjacentHTML("beforeend",`<button class="chip" data-k="all">全部</button>`+sums.map(x=>`<button class="chip" data-k="${x.k}"><i style="background:${C[x.k][2]}"></i>${esc(C[x.k][0])} · ${x.n}</button>`).join(""));
-const render=()=>{
- const q=$("q").value.trim().toLowerCase();
- for(const b of tools.querySelectorAll(".chip"))b.setAttribute("aria-pressed",b.dataset.k==cur);
- const html=sums.filter(x=>cur=="all"||x.k==cur).map(x=>{
-  const items=D.filter(d=>d.c==x.k&&(!q||(d.n+d.d).toLowerCase().includes(q)));
-  if(!items.length)return"";
-  return `<div class="grp"><h3><i style="background:${C[x.k][2]}"></i>${esc(C[x.k][0])}</h3><p>${esc(C[x.k][1])}</p><div class="cards">${items.map(d=>`<div class="card"><span class="r">#${d.r}</span><a href="https://github.com/${esc(d.n)}">${esc(d.n)}</a><span class="s">★ ${fmt(d.s)}</span><p>${desc(d.d)}</p></div>`).join("")}</div></div>`;
- }).join("");
- $("list").innerHTML=html||`<p class="empty">找不到符合「${esc(q)}」的 Skill。</p>`;
+const C = /*CATEGORIES*/{};
+const RAW = /*SKILLS*/[];
+const WK = /*WEEKLY*/{};
+
+// 針對紙感主題重新校準的沉穩印刷色票（保留分類識別度，但不刺眼）
+const INK_PALETTE = {
+  eng:      "#b8422a", // 陶紅
+  design:   "#c58328", // 暖琥珀
+  diagram:  "#2b7a8c", // 靛青
+  media:    "#7c5295", // 紫檀
+  write:    "#a94b76", // 胭脂梅
+  biz:      "#4c8451", // 松針綠
+  research: "#3565a8", // 普魯士藍
+  know:     "#63668f", // 墨藍灰
+  persona:  "#c66638", // 赭橙
+  sec:      "#b33238", // 印章紅
+  domain:   "#867252", // 古銅褐
+  hub:      "#5a6570"  // 板岩灰
 };
-tools.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;try{localStorage.setItem("skcat",cur)}catch(err){}render()});
-$("q").addEventListener("input",render);
+
+const D = RAW
+  .slice()
+  .sort((a, b) => b[1] - a[1])
+  .map((d, i) => {
+    const parts = d[0].split("/");
+    return {
+      full: d[0],
+      owner: parts[0] || "",
+      repo: parts[1] || d[0],
+      s: d[1],
+      c: d[2],
+      d: d[3],
+      r: i + 1,
+      wk: typeof WK[d[0]] === "number" ? WK[d[0]] : null
+    };
+  });
+
+const $ = id => document.getElementById(id);
+const colorOf = k => INK_PALETTE[k] || (C[k] && C[k][2]) || "#666";
+const fmt = n => n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1) + " 萬" : n.toLocaleString();
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const highlight = (text, q) => {
+  const safe = esc(text);
+  if (!q) return safe;
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+  return safe.replace(re, "<mark>$1</mark>");
+};
+
+const renderDesc = (text, q) => {
+  // 先將反引號程式碼段保護起來，再做搜尋高亮
+  const tokens = [];
+  const marked = String(text).replace(/`([^`]+)`/g, (_, code) => {
+    tokens.push(code);
+    return `\u0000CODE${tokens.length - 1}\u0000`;
+  });
+  let html = highlight(marked, q);
+  html = html.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => `<code>${esc(tokens[Number(idx)])}</code>`);
+  return html;
+};
+
+const keys = Object.keys(C);
+const sums = keys
+  .map(k => {
+    const list = D.filter(d => d.c === k);
+    return { k, t: list.reduce((a, d) => a + d.s, 0), n: list.length };
+  })
+  .sort((a, b) => b.t - a.t);
+const totalStars = sums.reduce((a, x) => a + x.t, 0);
+
+// 頁首數據
+$("nAll").textContent = D.length;
+$("nCat").textContent = keys.length;
+
+if (D.length) {
+  const over100k = D.filter(d => d.s >= 100000).length;
+  $("figs").innerHTML = [
+    [fmt(D[0].s), `榜首 ${D[0].repo} 星數`],
+    [C[sums[0].k][0].replace(/與.*/, ""), "星數佔比最高領域"],
+    [`${over100k} 個`, "星數破 10 萬專案"]
+  ].map(([v, l]) => `<div><span class="stat-val">${esc(v)}</span><span class="stat-label">${esc(l)}</span></div>`).join("");
+}
+
+// 總榜前 15 名
+const maxStars = D.length ? D[0].s : 1;
+$("chart").innerHTML = D.slice(0, 15).map(d => {
+  const pct = (d.s / maxStars * 100).toFixed(1);
+  const topClass = d.r === 1 ? " is-top3 is-first" : (d.r <= 3 ? " is-top3" : "");
+  const col = colorOf(d.c);
+  return `
+    <li class="t15-row${topClass}">
+      <span class="t15-rank">${String(d.r).padStart(2, "0")}</span>
+      <div class="t15-info">
+        <div class="t15-title-line">
+          <a class="t15-link" href="https://github.com/${esc(d.full)}" target="_blank" rel="noopener noreferrer">
+            <span class="t15-repo">${esc(d.repo)}</span>
+            <span class="t15-owner">${esc(d.owner)}</span>
+          </a>
+          <span class="cat-pill"><span class="cat-dot" style="background:${col}"></span>${esc(C[d.c][0])}</span>
+        </div>
+        <div class="t15-desc" title="${esc(d.d)}">${esc(d.d)}</div>
+      </div>
+      <div class="t15-bar-wrap" aria-hidden="true">
+        <div class="t15-bar" style="width:${pct}%;background:${col};animation-delay:${d.r * 28}ms"></div>
+      </div>
+      <div class="t15-stars">★ ${fmt(d.s)}</div>
+    </li>
+  `;
+}).join("");
+
+// 分類星數佔比條與可點擊圖例
+$("strip").innerHTML = sums.map(x => {
+  const pct = (x.t / totalStars * 100);
+  return `<div class="share-seg" data-jump="${x.k}" style="width:${pct.toFixed(2)}%;background:${colorOf(x.k)}" title="${esc(C[x.k][0])}：${Math.round(pct)}%（點擊篩選）"></div>`;
+}).join("");
+
+$("legend").innerHTML = sums.map(x => {
+  const pct = Math.round(x.t / totalStars * 100);
+  return `<button class="legend-item" type="button" data-jump="${x.k}"><span class="cat-dot" style="background:${colorOf(x.k)}"></span><span>${esc(C[x.k][0])}</span><span class="legend-pct">${pct}%</span></button>`;
+}).join("");
+
+// 狀態管理
+let curCat = "all";
+let curView = "grouped";
+try {
+  curCat = localStorage.getItem("skcat") || "all";
+  curView = localStorage.getItem("skview") || "grouped";
+} catch (e) {}
+if (curCat !== "all" && !C[curCat]) curCat = "all";
+if (curView !== "grouped" && curView !== "ranked") curView = "grouped";
+
+// 建立分類篩選按鈕
+const tools = $("tools");
+tools.innerHTML =
+  `<button class="chip" type="button" data-k="all"><span>全部</span><span class="chip-num">${D.length}</span></button>` +
+  sums.map(x => `<button class="chip" type="button" data-k="${x.k}"><span class="cat-dot" style="background:${colorOf(x.k)}"></span><span>${esc(C[x.k][0])}</span><span class="chip-num">${x.n}</span></button>`).join("");
+
+const renderRow = (d, q, showCatPill) => {
+  const col = colorOf(d.c);
+  const wkHtml = d.wk && d.wk > 0 ? `<span class="wk-delta">+${d.wk.toLocaleString()} / 週</span>` : "";
+  const catHtml = showCatPill ? `<span class="cat-pill"><span class="cat-dot" style="background:${col}"></span>${esc(C[d.c][0])}</span>` : "";
+  return `
+    <article class="ledger-item">
+      <div class="item-rank${d.r <= 10 ? " top-badge" : ""}">#${d.r}</div>
+      <div class="item-body">
+        <div class="item-header">
+          <a class="item-link" href="https://github.com/${esc(d.full)}" target="_blank" rel="noopener noreferrer">
+            <span class="item-name">${highlight(d.repo, q)}</span>
+            <span class="item-owner">${highlight(d.owner, q)}</span>
+          </a>
+          ${catHtml}
+        </div>
+        <p class="item-desc">${renderDesc(d.d, q)}</p>
+      </div>
+      <div class="item-aside">
+        <span class="star-pill" title="${d.s.toLocaleString()} Stars"><span class="star-icon">★</span>${fmt(d.s)}</span>
+        ${wkHtml}
+        <button class="copy-btn" type="button" data-copy="${esc(d.full)}">複製名稱</button>
+      </div>
+    </article>
+  `;
+};
+
+const render = () => {
+  const qRaw = $("q").value.trim();
+  const q = qRaw.toLowerCase();
+  $("clearQ").classList.toggle("visible", qRaw.length > 0);
+
+  for (const b of tools.querySelectorAll(".chip")) {
+    b.setAttribute("aria-pressed", String(b.dataset.k === curCat));
+  }
+  for (const b of document.querySelectorAll(".view-btn")) {
+    b.setAttribute("aria-pressed", String(b.dataset.view === curView));
+  }
+
+  const matched = D.filter(d => {
+    if (curCat !== "all" && d.c !== curCat) return false;
+    if (!q) return true;
+    return (d.full + " " + d.d + " " + C[d.c][0]).toLowerCase().includes(q);
+  });
+
+  $("resultCount").textContent = `顯示 ${matched.length} / ${D.length} 個專案`;
+
+  if (!matched.length) {
+    $("list").innerHTML = `
+      <div class="empty-state">
+        <div>找不到符合「<strong>${esc(qRaw)}</strong>」的 Skill 專案。</div>
+        <button type="button" id="resetFilterBtn">重設篩選條件</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (curView === "ranked") {
+    $("list").innerHTML = `
+      <div class="ledger-table">
+        ${matched.map(d => renderRow(d, qRaw, curCat === "all")).join("")}
+      </div>
+    `;
+    return;
+  }
+
+  // 依分類分組檢視
+  const groupsHtml = sums
+    .filter(x => curCat === "all" || x.k === curCat)
+    .map(x => {
+      const items = matched.filter(d => d.c === x.k);
+      if (!items.length) return "";
+      return `
+        <div class="group-block">
+          <div class="group-head">
+            <h3 class="group-title">
+              <span class="group-swatch" style="background:${colorOf(x.k)}"></span>
+              <span>${esc(C[x.k][0])}</span>
+            </h3>
+            <span class="group-meta">${items.length} 個專案</span>
+          </div>
+          <p class="group-desc">${esc(C[x.k][1])}</p>
+          <div class="ledger-table">
+            ${items.map(d => renderRow(d, qRaw, false)).join("")}
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  $("list").innerHTML = groupsHtml;
+};
+
+// 事件綁定
+tools.addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  curCat = b.dataset.k;
+  try { localStorage.setItem("skcat", curCat); } catch (err) {}
+  render();
+});
+
+document.querySelector(".view-switch").addEventListener("click", e => {
+  const b = e.target.closest(".view-btn");
+  if (!b) return;
+  curView = b.dataset.view;
+  try { localStorage.setItem("skview", curView); } catch (err) {}
+  render();
+});
+
+const handleJump = e => {
+  const target = e.target.closest("[data-jump]");
+  if (!target) return;
+  curCat = target.dataset.jump;
+  try { localStorage.setItem("skcat", curCat); } catch (err) {}
+  render();
+  $("directory").scrollIntoView({ behavior: "smooth" });
+};
+$("strip").addEventListener("click", handleJump);
+$("legend").addEventListener("click", handleJump);
+
+$("q").addEventListener("input", render);
+$("clearQ").addEventListener("click", () => {
+  $("q").value = "";
+  $("q").focus();
+  render();
+});
+
+$("list").addEventListener("click", async e => {
+  if (e.target.id === "resetFilterBtn") {
+    $("q").value = "";
+    curCat = "all";
+    try { localStorage.setItem("skcat", "all"); } catch (err) {}
+    render();
+    return;
+  }
+  const btn = e.target.closest(".copy-btn");
+  if (!btn) return;
+  const text = btn.dataset.copy;
+  try {
+    await navigator.clipboard.writeText(text);
+    const old = btn.textContent;
+    btn.textContent = "已複製 ✓";
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.textContent = old;
+      btn.classList.remove("copied");
+    }, 1400);
+  } catch (err) {
+    // 備援選取
+    btn.textContent = text;
+  }
+});
+
+// 深淺色主題切換
+const applyTheme = theme => {
+  document.documentElement.dataset.theme = theme;
+  $("themeText").textContent = theme === "dark" ? "紙感淺色" : "夜間模式";
+  $("themeIcon").textContent = theme === "dark" ? "☀" : "☾";
+};
+
+let savedTheme = "light";
+try {
+  savedTheme = localStorage.getItem("sktheme") || "light";
+} catch (e) {}
+applyTheme(savedTheme);
+
+$("themeBtn").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("sktheme", next); } catch (err) {}
+});
+
 render();
 }
 </script>
