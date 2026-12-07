@@ -1,0 +1,74 @@
+[
+  {
+    "id": "eng",
+    "name": "軟體工程與開發流程",
+    "desc": "讓 coding agent 按照紀律寫程式：規劃、TDD、Code Review、QA。",
+    "color": "#ff8fa3"
+  },
+  {
+    "id": "design",
+    "name": "UI 設計與前端品味",
+    "desc": "避免「AI 味」的頁面，給 agent 設計詞彙、審美與檢查流程。",
+    "color": "#f6c177"
+  },
+  {
+    "id": "diagram",
+    "name": "圖表、架構圖與視覺說明",
+    "desc": "把程式碼、想法或計畫畫成可互動的圖。",
+    "color": "#9ccfd8"
+  },
+  {
+    "id": "media",
+    "name": "簡報、影片與多媒體",
+    "desc": "產出投影片、宣傳影片、動畫與社群圖文。",
+    "color": "#c4a7e7"
+  },
+  {
+    "id": "write",
+    "name": "寫作與提示詞",
+    "desc": "去除 AI 寫作痕跡、改寫文字、撰寫 prompt。",
+    "color": "#eb9fd6"
+  },
+  {
+    "id": "biz",
+    "name": "行銷、產品與職涯",
+    "desc": "行銷、SEO、產品管理、求職與社群經營。",
+    "color": "#a3d977"
+  },
+  {
+    "id": "research",
+    "name": "研究與科學",
+    "desc": "科學分析、自動化研究、跨平台資訊蒐集。",
+    "color": "#7fb4ff"
+  },
+  {
+    "id": "know",
+    "name": "記憶與知識轉 Skill",
+    "desc": "跨對話記憶、筆記軟體，或把書與文件轉成 Skill。",
+    "color": "#e0def4"
+  },
+  {
+    "id": "persona",
+    "name": "人物思維蒸餾",
+    "desc": "把某個人的思考方式、決策習慣萃取成 Skill（中文圈熱門）。",
+    "color": "#ffb38a"
+  },
+  {
+    "id": "sec",
+    "name": "資安與逆向工程",
+    "desc": "安全稽核、漏洞獵捕、紅隊與 Skill 本身的安全掃描。",
+    "color": "#ff6b6b"
+  },
+  {
+    "id": "domain",
+    "name": "其他專業領域",
+    "desc": "交易、遊戲開發、辦公文件等特定領域。",
+    "color": "#b8a68f"
+  },
+  {
+    "id": "hub",
+    "name": "官方、規範與 Skill 合集",
+    "desc": "官方 Skill 庫、格式規範、安裝工具與大型精選清單。",
+    "color": "#8f7aa8"
+  }
+]

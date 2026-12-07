@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub AI Skill 排行榜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a ranked reference for people choosing skills
+   IDEA a chart desk at night: one big ranked bar chart, then a filterable ledger
+   PICTURE Top 15 horizontal bars coloured by category, with a category-share strip
+   COLOUR plum-black ground, white ink, rose accent for #1, dusk + category tints
+   TYPE Inter Tight 300 large + Inter / Noto Sans TC
+   LAYOUT title + figures across the top, chart full width; ledger below with chips; phone stacks */
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--line:#3a2a42;--ink:#fff;--mute:#c6b8cf;--rose:#ff8fa3;--dusk:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:300 clamp(32px,5vw,52px)/1.08 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h1 b{font-weight:700}
+h2{font:600 24px/1.2 "Inter Tight","Noto Sans TC",sans-serif;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px}
+.fg{border-top:1px solid var(--line);padding-top:8px}
+.fg b{display:block;font:300 clamp(28px,3.4vw,40px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.fg span{font-size:13px;color:var(--mute)}
+.chart{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:2.2em minmax(9em,15em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
+.rk{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm a{color:var(--ink);text-decoration:none}.nm a:hover{text-decoration:underline}
+.track{height:22px;background:#2a1b31;border-radius:3px;overflow:hidden}
+.bar{height:100%;border-radius:3px;transform-origin:left;animation:grow .8s ease-out both}
+.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none}}
+.strip{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:22px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.legend i,.chip i,.tag i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.ledger{background:var(--panel)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;align-items:center}
+.chip{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:22px;padding:0 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,#q:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+#q{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 12px;min-height:44px;flex:1 1 14em;max-width:22em}
+.grp{margin-bottom:28px}
+.grp h3{font:600 19px/1.3 "Inter Tight","Noto Sans TC",sans-serif;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.grp h3 i{width:14px;height:14px;border-radius:3px}
+.grp>p{font-size:14px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:baseline}
+.card .r{font:600 13px Inter;color:var(--mute);font-variant-numeric:tabular-nums}
+.card a{color:var(--ink);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.card a:hover{text-decoration:underline}
+.card .s{font-size:14px;white-space:nowrap;color:var(--rose);font-variant-numeric:tabular-nums}
+.card p{grid-column:2/4;font-size:14px;margin:0;color:var(--mute)}
+.empty{color:var(--mute);padding:20px 0}
+.meth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.meth ol,.meth ul{margin:0;padding-left:1.2em;color:var(--mute);font-size:15px}
+.meth li{margin-bottom:6px}
+code{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:1.6em minmax(0,1fr) 4.2em;row-gap:2px}.row .track{grid-column:2/4;grid-row:2}.row .val{grid-row:1;grid-column:3}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>GitHub 上最受歡迎的 <b>AI Skill</b>：工程方法論與設計類領跑</h1>
+      <p>依 GitHub 星數排名的 Agent Skills（SKILL.md 格式，適用 Claude Code、Codex、Cursor、Gemini CLI 等）。共收錄 <span id="nAll"></span> 個專案，分成 <span id="nCat"></span> 類。資料抓取於 /*DATE*/。</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <h2>總榜前 15 名</h2>
+  <p class="note">長條顏色代表分類，數字為 GitHub 星數。</p>
+  <div class="chart" id="chart"></div>
+  <div class="strip" id="strip" aria-hidden="true"></div>
+  <div class="legend" id="legend"></div>
+  <p class="note" style="margin-top:8px">上方色條：各分類收錄專案的星數總和佔比。</p>
+</div></section>
+
+<section class="band ledger"><div class="wrap">
+  <h2>分類排行榜</h2>
+  <p>點選分類篩選，或搜尋專案名稱與功能。每類內依星數排序，左側數字為總榜名次。</p>
+  <div class="tools" id="tools"><input id="q" type="search" placeholder="搜尋，例如：簡報、資安、memory" aria-label="搜尋 Skill"></div>
+  <div id="list"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>排行榜怎麼做、怎麼維護</h2>
+  <div class="meth">
+    <div><h3>收錄標準</h3><ul>
+      <li>專案本身就是 Agent Skill、Skill 合集，或 Skill 的規範、安裝工具、精選清單。</li>
+      <li>排除只是「提到 skill」的一般 AI 應用（例如聊天客戶端、SaaS 樣板、履歷工具）。</li>
+      <li>一個專案只歸入一個主分類，以它最主要的用途為準。</li>
+    </ul></div>
+    <div><h3>資料來源</h3><ol>
+      <li>用 GitHub 搜尋：<code>claude skills</code>、<code>agent skills</code>、<code>topic:claude-skills</code>、<code>topic:agent-skills</code>、<code>SKILL.md</code>。</li>
+      <li>依星數排序、去重，再人工分類並撰寫功能說明。</li>
+      <li>指令範例：<code>gh search repos "agent skills" --sort stars --limit 100</code></li>
+    </ol></div>
+    <div><h3>建議的更新節奏</h3><ul>
+      <li>每週重抓一次星數，觀察「週增星數」比總星數更能看出新趨勢。</li>
+      <li>新專案先進「待分類」，確認含 SKILL.md 後再上榜。</li>
+      <li>星數只代表熱度，不代表品質；安裝前先讀 SKILL.md 與腳本，第三方 Skill 可用 SkillSpector 之類的工具掃描。</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<script>
+{
+const C=/*CATEGORIES*/{};
+const D=/*SKILLS*/[].sort((a,b)=>b[1]-a[1]).map((d,i)=>({n:d[0],s:d[1],c:d[2],d:d[3],r:i+1}));
+const $=id=>document.getElementById(id);
+const fmt=n=>n>=10000?(n/10000).toFixed(n>=100000?0:1)+" 萬":n.toLocaleString();
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const desc=s=>esc(s).replace(/`(.*?)`/g,"<code>$1</code>");
+const keys=Object.keys(C);
+const sums=keys.map(k=>({k,t:D.filter(d=>d.c==k).reduce((a,d)=>a+d.s,0),n:D.filter(d=>d.c==k).length})).sort((a,b)=>b.t-a.t);
+const total=sums.reduce((a,x)=>a+x.t,0);
+$("nAll").textContent=D.length;$("nCat").textContent=keys.length;
+$("figs").innerHTML=[
+ [fmt(D[0].s),"第 1 名 "+D[0].n.split("/")[1]+" 的星數"],
+ [C[sums[0].k][0].replace(/與.*/,""),"星數總和最高的分類"],
+ [D.filter(d=>d.s>=100000).length+" 個","星數破 10 萬的 Skill 專案"]
+].map(f=>`<div class="fg"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("");
+const max=D[0].s;
+$("chart").innerHTML=D.slice(0,15).map(d=>`<div class="row"><span class="rk">${d.r}</span><span class="nm"><a href="https://github.com/${esc(d.n)}" title="${esc(d.n)}">${esc(d.n)}</a></span><span class="track"><span class="bar" style="display:block;width:${(d.s/max*100).toFixed(1)}%;background:${C[d.c][2]};animation-delay:${d.r*40}ms"></span></span><span class="val">${d.s.toLocaleString()}</span></div>`).join("");
+$("strip").innerHTML=sums.map(x=>`<span style="width:${x.t/total*100}%;background:${C[x.k][2]}" title="${esc(C[x.k][0])}"></span>`).join("");
+$("legend").innerHTML=sums.map(x=>`<span><i style="background:${C[x.k][2]}"></i>${esc(C[x.k][0])} ${Math.round(x.t/total*100)}%</span>`).join("");
+let cur="all";
+try{cur=localStorage.getItem("skcat")||"all"}catch(e){}
+if(cur!="all"&&!C[cur])cur="all";
+const tools=$("tools");
+tools.insertAdjacentHTML("beforeend",`<button class="chip" data-k="all">全部</button>`+sums.map(x=>`<button class="chip" data-k="${x.k}"><i style="background:${C[x.k][2]}"></i>${esc(C[x.k][0])} · ${x.n}</button>`).join(""));
+const render=()=>{
+ const q=$("q").value.trim().toLowerCase();
+ for(const b of tools.querySelectorAll(".chip"))b.setAttribute("aria-pressed",b.dataset.k==cur);
+ const html=sums.filter(x=>cur=="all"||x.k==cur).map(x=>{
+  const items=D.filter(d=>d.c==x.k&&(!q||(d.n+d.d).toLowerCase().includes(q)));
+  if(!items.length)return"";
+  return `<div class="grp"><h3><i style="background:${C[x.k][2]}"></i>${esc(C[x.k][0])}</h3><p>${esc(C[x.k][1])}</p><div class="cards">${items.map(d=>`<div class="card"><span class="r">#${d.r}</span><a href="https://github.com/${esc(d.n)}">${esc(d.n)}</a><span class="s">★ ${fmt(d.s)}</span><p>${desc(d.d)}</p></div>`).join("")}</div></div>`;
+ }).join("");
+ $("list").innerHTML=html||`<p class="empty">找不到符合「${esc(q)}」的 Skill。</p>`;
+};
+tools.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.k;try{localStorage.setItem("skcat",cur)}catch(err){}render()});
+$("q").addEventListener("input",render);
+render();
+}
+</script>
+</body>
+</html>

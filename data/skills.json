@@ -1,0 +1,487 @@
+[
+  {
+    "repo": "obra/superpowers",
+    "category": "eng",
+    "desc": "最紅的 Skill 框架：腦力激盪→寫計畫→TDD→子代理執行→Code Review 的完整開發方法論。"
+  },
+  {
+    "repo": "DietrichGebert/ponytail",
+    "category": "eng",
+    "desc": "讓 agent 像「最懶的資深工程師」：能不寫的程式就不寫，減少過度設計。"
+  },
+  {
+    "repo": "anthropics/skills",
+    "category": "hub",
+    "desc": "Anthropic 官方 Skill 庫：Word、Excel、PPT、PDF 處理、前端設計、Skill 建立器等範例。"
+  },
+  {
+    "repo": "garrytan/gstack",
+    "category": "eng",
+    "desc": "Y Combinator 總裁 Garry Tan 的出貨流程：審查、QA、危險指令防護、附證據的 PR。"
+  },
+  {
+    "repo": "Leonxlnx/taste-skill",
+    "category": "design",
+    "desc": "給 coding agent「品味」：美術方向、參考圖與瀏覽器實測，避免千篇一律的 AI 頁面。"
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "category": "eng",
+    "desc": "Google 工程師 Addy Osmani 的正式環境等級工程 Skill：規格、測試、效能、發佈。"
+  },
+  {
+    "repo": "pbakaus/impeccable",
+    "category": "design",
+    "desc": "設計詞彙集：polish、bolder 調整風格，critique、audit 審查，抓出 AI 生成的粗糙設計。"
+  },
+  {
+    "repo": "thedotmack/claude-mem",
+    "category": "know",
+    "desc": "跨對話的持久記憶：記錄 agent 做過的事、用 AI 壓縮，下次自動帶入相關脈絡。"
+  },
+  {
+    "repo": "tt-a1i/archify",
+    "category": "diagram",
+    "desc": "把想法、計畫或整個程式庫變成互動圖表或一頁式解答，含 10 種圖與架構診斷。"
+  },
+  {
+    "repo": "heygen-com/hyperframes",
+    "category": "media",
+    "desc": "HeyGen 開源的 AI 影片編輯：用 Claude Code / Codex 剪輯素材或重製影片。"
+  },
+  {
+    "repo": "Egonex-AI/Understand-Anything",
+    "category": "diagram",
+    "desc": "把任意程式碼轉成可探索、可搜尋、可提問的互動知識圖譜。"
+  },
+  {
+    "repo": "career-ops-hq/career-ops",
+    "category": "biz",
+    "desc": "AI 求職代理：掃描職缺、依履歷 1–5 分評分、客製化 ATS 履歷。"
+  },
+  {
+    "repo": "OpenMontageInc/OpenMontage",
+    "category": "media",
+    "desc": "代理式影片製作系統：12 條製作流程、100+ 工具、700+ Skill 與製作知識。"
+  },
+  {
+    "repo": "cloudflare/security-audit-skill",
+    "category": "sec",
+    "desc": "Cloudflare 出品：多階段安全稽核，產出經獨立驗證、機器可讀的漏洞報告。"
+  },
+  {
+    "repo": "mvanhorn/last30days-skill",
+    "category": "research",
+    "desc": "研究任一主題最近 30 天的討論：Reddit、X、YouTube、TikTok、HN、Polymarket 等。"
+  },
+  {
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "category": "hub",
+    "desc": "最大的 Claude Skills 精選清單之一，含資源與工具連結。"
+  },
+  {
+    "repo": "cathrynlavery/diagram-design",
+    "category": "diagram",
+    "desc": "編輯風格的圖表設計，54 種圖表類型，跨 Claude Code、Codex、Cursor 等使用。"
+  },
+  {
+    "repo": "blader/humanizer",
+    "category": "write",
+    "desc": "去除文字中 AI 生成痕跡（套話、過度排比、空洞形容），讓文章更像人寫的。"
+  },
+  {
+    "repo": "ayghri/i-have-adhd",
+    "category": "eng",
+    "desc": "讓 agent 先講結論、不把答案埋在長篇大論裡，ADHD 友善的輸出格式。"
+  },
+  {
+    "repo": "coreyhaines31/marketingskills",
+    "category": "biz",
+    "desc": "行銷 Skill 合集：轉換率優化、文案、SEO、數據分析與成長工程。"
+  },
+  {
+    "repo": "emilkowalski/skills",
+    "category": "design",
+    "desc": "知名設計工程師 Emil Kowalski 的 Skill：動畫、互動細節與介面打磨。"
+  },
+  {
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "category": "research",
+    "desc": "把 agent 變成 AI 科學家：177+ 個科學 Skill，涵蓋生資、化學、統計與論文寫作。"
+  },
+  {
+    "repo": "hesreallyhim/awesome-claude-code",
+    "category": "hub",
+    "desc": "Claude Code 資源精選：Skill、指令、Hook、工作流程與工具。"
+  },
+  {
+    "repo": "obsidianmd/obsidian-skills",
+    "category": "know",
+    "desc": "Obsidian 官方：教 agent 使用 Markdown、Bases、JSON Canvas 等開放格式。"
+  },
+  {
+    "repo": "VoltAgent/awesome-openclaw-skills",
+    "category": "hub",
+    "desc": "從 OpenClaw 官方 Skill 註冊表篩選分類的 5,400+ 個 Skill。"
+  },
+  {
+    "repo": "sickn33/agentic-awesome-skills",
+    "category": "hub",
+    "desc": "3,000+ 個可重用 Skill，附本機目錄搜尋與安裝工具。"
+  },
+  {
+    "repo": "wshobson/agents",
+    "category": "eng",
+    "desc": "大型外掛集：子代理、Skill、指令，涵蓋各語言開發、維運與架構。"
+  },
+  {
+    "repo": "vercel-labs/skills",
+    "category": "hub",
+    "desc": "開放的 Skill 安裝工具：`npx skills` 一行安裝到各家 agent。"
+  },
+  {
+    "repo": "github/awesome-copilot",
+    "category": "hub",
+    "desc": "GitHub 官方社群：Copilot 的指令、代理、Skill 與設定集。"
+  },
+  {
+    "repo": "alchaincyf/nuwa-skill",
+    "category": "persona",
+    "desc": "女媧.skill：蒸餾任何人的思維方式，包括心智模型、決策捷思與表達風格。"
+  },
+  {
+    "repo": "virgiliojr94/book-to-skill",
+    "category": "know",
+    "desc": "把書與文件轉成結構化、按需載入的 Skill，用於學習與應用知識。"
+  },
+  {
+    "repo": "VoltAgent/awesome-agent-skills",
+    "category": "hub",
+    "desc": "1,000+ 個來自官方團隊與社群的 Skill，跨 Claude Code、Codex、Gemini CLI。"
+  },
+  {
+    "repo": "elementalsouls/Claude-BugHunter",
+    "category": "sec",
+    "desc": "漏洞獵捕與紅隊 Skill 包：85 個 Skill、16 個指令、681 個已揭露報告模式。"
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "category": "hub",
+    "desc": "Vercel 官方 Skill：React／Next.js 最佳實務、網頁設計規範、部署。"
+  },
+  {
+    "repo": "davila7/claude-code-templates",
+    "category": "hub",
+    "desc": "Claude Code 元件註冊表與 CLI：代理、指令、Skill、Hook、MCP 一次安裝。"
+  },
+  {
+    "repo": "alchaincyf/huashu-design",
+    "category": "design",
+    "desc": "花叔設計：一句話產出網頁、App 原型、宣傳圖、小紅書圖文、PPTX，含 92 種風格庫。"
+  },
+  {
+    "repo": "alirezarezvani/claude-skills",
+    "category": "hub",
+    "desc": "410+ 個 Skill 與 120+ 個代理，涵蓋工程、行銷、產品、法遵等職能。"
+  },
+  {
+    "repo": "op7418/guizang-ppt-skill",
+    "category": "media",
+    "desc": "歸藏的 HTML 簡報 Skill：雜誌風與瑞士風版型、配圖提示詞、社群封面。"
+  },
+  {
+    "repo": "wheresryan22/anatomy",
+    "category": "diagram",
+    "desc": "產生機械與複雜系統的精細互動等角剖面插圖。"
+  },
+  {
+    "repo": "NVIDIA/SkillSpector",
+    "category": "sec",
+    "desc": "NVIDIA 出品的 Skill 安全掃描器：偵測惡意模式、提示注入、資料外洩風險。"
+  },
+  {
+    "repo": "phuryn/pm-skills",
+    "category": "biz",
+    "desc": "產品經理 Skill 市集：100+ 個 Skill，從探索、策略、執行到上市與成長。"
+  },
+  {
+    "repo": "OthmanAdi/planning-with-files",
+    "category": "eng",
+    "desc": "用 Markdown 檔案做持久規劃：長任務不怕中斷，清除對話後也能接續。"
+  },
+  {
+    "repo": "JimLiu/baoyu-skills",
+    "category": "media",
+    "desc": "寶玉的內容創作 Skill：文章配圖、封面、小紅書圖卡、多平台發文。"
+  },
+  {
+    "repo": "agentskills/agentskills",
+    "category": "hub",
+    "desc": "Agent Skills 開放標準的規範與文件（SKILL.md 格式的官方定義）。"
+  },
+  {
+    "repo": "titanwings/distilly",
+    "category": "persona",
+    "desc": "Distilly（原同事.skill）：把同事或任何人的思考方式蒸餾成可重用 Skill。"
+  },
+  {
+    "repo": "heydamir/unslop",
+    "category": "design",
+    "desc": "把「vibe coding」出來、很有 AI 感的介面，改成經過設計的介面。"
+  },
+  {
+    "repo": "google/skills",
+    "category": "hub",
+    "desc": "Google 官方 Skill：Google 產品與技術（Cloud、Firebase、Gemini API 等）。"
+  },
+  {
+    "repo": "google/elephant-goldfish-model",
+    "category": "eng",
+    "desc": "Google 開源：讓 agent 協助設計與審查軟體架構的外掛。"
+  },
+  {
+    "repo": "Vincentwei1021/video-shotcraft",
+    "category": "media",
+    "desc": "用 Remotion 做電影感產品宣傳片：124 張鏡頭配方卡、150 種動態預覽。"
+  },
+  {
+    "repo": "op7418/Humanizer-zh",
+    "category": "write",
+    "desc": "Humanizer 的中文版，去除中文文本的 AI 味。"
+  },
+  {
+    "repo": "latent-spaces/brag",
+    "category": "media",
+    "desc": "一個指令把剛做好的專案變成可分享的發表短影片。"
+  },
+  {
+    "repo": "KKKKhazix/khazix-skills",
+    "category": "write",
+    "desc": "數字生命卡茲克的 Skill 合集：目標定義、寫作風格、內容分析等。"
+  },
+  {
+    "repo": "teng-lin/notebooklm-py",
+    "category": "research",
+    "desc": "NotebookLM 的非官方 Python API 與 Skill，程式化操作筆記本、來源與語音摘要。"
+  },
+  {
+    "repo": "wanshuiyin/Auto-claude-code-research-in-sleep",
+    "category": "research",
+    "desc": "ARIS：睡覺時自動做 ML 研究，跨模型互審、發想點子、跑實驗。"
+  },
+  {
+    "repo": "microsoft/SkillOpt",
+    "category": "hub",
+    "desc": "微軟研究：依執行軌跡自動優化自然語言 Skill 的文字空間優化器。"
+  },
+  {
+    "repo": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+    "category": "eng",
+    "desc": "Context engineering 與多代理架構的 Skill 集，用於打造正式環境的 agent 系統。"
+  },
+  {
+    "repo": "janestreet/agent_skills",
+    "category": "eng",
+    "desc": "Jane Street 公開的 agent Skill（OCaml 與內部工程實務）。"
+  },
+  {
+    "repo": "google-labs-code/stitch-skills",
+    "category": "design",
+    "desc": "搭配 Google Stitch MCP 的 UI 設計 Skill 庫。"
+  },
+  {
+    "repo": "nidhinjs/prompt-master",
+    "category": "write",
+    "desc": "替任何 AI 工具寫出精準的提示詞，減少來回修改浪費的 token。"
+  },
+  {
+    "repo": "travisvn/awesome-claude-skills",
+    "category": "hub",
+    "desc": "Claude Skills 精選清單，偏重 Claude Code 工作流程。"
+  },
+  {
+    "repo": "yusufkaraaslan/Skill_Seekers",
+    "category": "know",
+    "desc": "把文件網站、GitHub 專案與 PDF 自動轉成 Claude Skill，並偵測內容衝突。"
+  },
+  {
+    "repo": "Orchestra-Research/AI-Research-SKILLs",
+    "category": "research",
+    "desc": "AI 研究與工程 Skill 庫：訓練、微調、評測、推論部署。"
+  },
+  {
+    "repo": "jakubkrehel/skills",
+    "category": "design",
+    "desc": "幫助打造精緻介面的 Skill 合集。"
+  },
+  {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "category": "domain",
+    "desc": "79 個遊戲開發 Skill：Godot、Unity、Unreal、Roblox、three.js、Phaser 等。"
+  },
+  {
+    "repo": "kangarooking/cangjie-skill",
+    "category": "know",
+    "desc": "倉頡.skill：把書、長影片、Podcast 蒸餾成可執行的 Skill。"
+  },
+  {
+    "repo": "Jeffallan/claude-skills",
+    "category": "eng",
+    "desc": "72 個全端開發專業 Skill，讓 Claude Code 成為各技術棧的結對夥伴。"
+  },
+  {
+    "repo": "Jakeschincariol/instagram-agent-skill",
+    "category": "biz",
+    "desc": "13 個經營 Instagram 的 Skill：Reels 鉤子公式、爆款研究、文案檢查。"
+  },
+  {
+    "repo": "SnailSploit/Claude-Red",
+    "category": "sec",
+    "desc": "攻擊型資安 Skill 庫，每個 Skill 皆為結構化 SKILL.md。"
+  },
+  {
+    "repo": "chuspeeism/dashi-ppt-skill",
+    "category": "media",
+    "desc": "產生可在瀏覽器編輯的簡報，多種主題，可匯出 HTML、PDF、PPTX。"
+  },
+  {
+    "repo": "nicobailon/visual-explainer",
+    "category": "diagram",
+    "desc": "產生 HTML 頁面或投影片，用於圖解、Diff 審查、計畫稽核與專案回顧。"
+  },
+  {
+    "repo": "Jakeschincariol/day-trader-skill",
+    "category": "domain",
+    "desc": "11 個當沖 Skill：掃描大量 K 線、追蹤新聞、進出場時機與交易回放。"
+  },
+  {
+    "repo": "Agents365-ai/drawio-skill",
+    "category": "diagram",
+    "desc": "把自然語言、Terraform／K8s、SQL、OpenAPI 等轉成可編輯的 draw.io 圖。"
+  },
+  {
+    "repo": "alchaincyf/zhangxuefeng-skill",
+    "category": "persona",
+    "desc": "張雪峰.skill：升學志願、考研與職涯規劃的思維框架（由女媧.skill 生成）。"
+  },
+  {
+    "repo": "kaomei/stickman-video-director",
+    "category": "media",
+    "desc": "把腳本變成火柴人動畫影片，適合無露臉 YouTube、Shorts、TikTok。"
+  },
+  {
+    "repo": "tradermonty/claude-trading-skills",
+    "category": "domain",
+    "desc": "股票投資 Skill：市場分析、技術圖表、經濟日曆、選股器。"
+  },
+  {
+    "repo": "zenstory-ai/oh-story-claudecode",
+    "category": "write",
+    "desc": "網路小說寫作 Skill 包：掃榜、拆文、大綱、連載、伏筆追蹤、去 AI 味。"
+  },
+  {
+    "repo": "ScrapeCreators/social-media-research-skills",
+    "category": "research",
+    "desc": "社群研究：異常爆紅貼文、留言挖掘、競品拆解、廣告庫與趨勢。"
+  },
+  {
+    "repo": "SimoneAvogadro/android-reverse-engineering-skill",
+    "category": "sec",
+    "desc": "支援 Android App 逆向工程的 Claude Code Skill。"
+  },
+  {
+    "repo": "alchaincyf/darwin-skill",
+    "category": "hub",
+    "desc": "達爾文.skill：自動評估→改進→測試→保留或回滾，讓 Skill 持續進化。"
+  },
+  {
+    "repo": "danyuchn/asd-ste100-skill",
+    "category": "write",
+    "desc": "用 ASD-STE100 簡化技術英文規則，改寫含糊的英文指令。"
+  },
+  {
+    "repo": "SawyerHood/dev-browser",
+    "category": "eng",
+    "desc": "讓 agent 能操作網頁瀏覽器，做前端測試與網頁操作。"
+  },
+  {
+    "repo": "mattpocock/skills",
+    "category": "eng",
+    "desc": "TypeScript 名師 Matt Pocock 的實戰工程 Skill，直接取自他自己的 .agents 目錄。"
+  },
+  {
+    "repo": "affaan-m/ECC",
+    "category": "eng",
+    "desc": "Agent 效能優化系統：Skill、直覺規則、記憶、資安與研究優先的開發流程。"
+  },
+  {
+    "repo": "multica-ai/andrej-karpathy-skills",
+    "category": "eng",
+    "desc": "依 Andrej Karpathy 對 LLM 寫程式的觀察整理成單一 CLAUDE.md，改善 Claude Code 行為。"
+  },
+  {
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "category": "design",
+    "desc": "UI/UX 設計智慧 Skill：跨平台的配色、字型、版面與元件規範。"
+  },
+  {
+    "repo": "Graphify-Labs/graphify",
+    "category": "diagram",
+    "desc": "把程式庫連同文件、SQL 結構、設定與 PDF 轉成可查詢的知識圖譜。"
+  },
+  {
+    "repo": "JuliusBrussee/caveman",
+    "category": "eng",
+    "desc": "「原始人說話」：讓 agent 回答更短、省 token，附本機代理伺服器。"
+  },
+  {
+    "repo": "Nutlope/hallmark",
+    "category": "design",
+    "desc": "反 AI 粗糙感的設計 Skill，適用 Claude Code、Cursor、Codex。"
+  },
+  {
+    "repo": "Imbad0202/academic-research-skills",
+    "category": "research",
+    "desc": "學術研究全流程：研究→撰寫→審查→修訂→定稿。"
+  },
+  {
+    "repo": "anthropics/claude-plugins-official",
+    "category": "hub",
+    "desc": "Anthropic 官方維護的 Claude Code 外掛目錄，收錄高品質外掛與 Skill。"
+  },
+  {
+    "repo": "zhaoxuya520/reverse-skill",
+    "category": "sec",
+    "desc": "逆向工程／授權滲透測試／資安研究的 Skill 路由包。"
+  },
+  {
+    "repo": "Donchitos/Claude-Code-Game-Studios",
+    "category": "domain",
+    "desc": "把 Claude Code 變成遊戲工作室：49 個代理、75 個工作流程 Skill。"
+  },
+  {
+    "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+    "category": "sec",
+    "desc": "817 個結構化資安 Skill，對應 MITRE ATT&CK、NIST CSF 等 6 個框架。"
+  },
+  {
+    "repo": "AgriciDaniel/claude-seo",
+    "category": "biz",
+    "desc": "全方位 SEO Skill：29 個子 Skill、20 個子代理，涵蓋技術 SEO、結構化資料、GEO。"
+  },
+  {
+    "repo": "mksglu/context-mode",
+    "category": "know",
+    "desc": "把工具輸出留在 context 之外的本機外掛，用 SQLite 全文檢索按需取回。"
+  },
+  {
+    "repo": "zarazhangrui/frontend-slides",
+    "category": "media",
+    "desc": "用 coding agent 的前端能力做出漂亮的網頁簡報。"
+  },
+  {
+    "repo": "lemomo-ai/lemo-opuscar",
+    "category": "media",
+    "desc": "用程式碼做的電影風格工具箱：99 種現成風格，可自訂。"
+  }
+]
