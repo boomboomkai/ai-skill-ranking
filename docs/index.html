@@ -873,6 +873,117 @@ h1 em {
   background: rgba(111, 211, 156, 0.14);
 }
 
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.example-toggle {
+  appearance: none;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-soft);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.example-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.example-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.example-drawer {
+  grid-column: 2 / 4;
+  margin-top: 10px;
+  padding: 14px 16px;
+  background: var(--paper-soft);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.example-drawer[hidden] {
+  display: none;
+}
+
+.ex-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ex-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.ex-prompt {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.ex-install-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  overflow-x: auto;
+}
+
+.ex-install-row a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.ex-tip {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.ex-tip strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .copy-btn {
   appearance: none;
   border: 1px solid var(--rule);
@@ -1047,6 +1158,10 @@ footer {
     align-items: center;
     justify-content: space-between;
     padding-top: 4px;
+    flex-wrap: wrap;
+  }
+  .example-drawer {
+    grid-column: 1 / 3;
   }
   .result-count {
     width: 100%;
@@ -1209,6 +1324,7 @@ footer {
 const C = {"eng": ["軟體工程與開發流程", "讓 coding agent 按照紀律寫程式：規劃、TDD、Code Review、QA。", "#ff8fa3"], "design": ["UI 設計與前端品味", "避免「AI 味」的頁面，給 agent 設計詞彙、審美與檢查流程。", "#f6c177"], "diagram": ["圖表、架構圖與視覺說明", "把程式碼、想法或計畫畫成可互動的圖。", "#9ccfd8"], "media": ["簡報、影片與多媒體", "產出投影片、宣傳影片、動畫與社群圖文。", "#c4a7e7"], "write": ["寫作與提示詞", "去除 AI 寫作痕跡、改寫文字、撰寫 prompt。", "#eb9fd6"], "biz": ["行銷、產品與職涯", "行銷、SEO、產品管理、求職與社群經營。", "#a3d977"], "research": ["研究與科學", "科學分析、自動化研究、跨平台資訊蒐集。", "#7fb4ff"], "know": ["記憶與知識轉 Skill", "跨對話記憶、筆記軟體，或把書與文件轉成 Skill。", "#e0def4"], "persona": ["人物思維蒸餾", "把某個人的思考方式、決策習慣萃取成 Skill（中文圈熱門）。", "#ffb38a"], "sec": ["資安與逆向工程", "安全稽核、漏洞獵捕、紅隊與 Skill 本身的安全掃描。", "#ff6b6b"], "domain": ["其他專業領域", "交易、遊戲開發、辦公文件等特定領域。", "#b8a68f"], "hub": ["官方、規範與 Skill 合集", "官方 Skill 庫、格式規範、安裝工具與大型精選清單。", "#8f7aa8"]};
 const RAW = [["mattpocock/skills", 341494, "eng", "TypeScript 名師 Matt Pocock 的實戰工程 Skill，直接取自他自己的 .agents 目錄。"], ["obra/superpowers", 334089, "eng", "最紅的 Skill 框架：腦力激盪→寫計畫→TDD→子代理執行→Code Review 的完整開發方法論。"], ["affaan-m/ECC", 317875, "eng", "Agent 效能優化系統：Skill、直覺規則、記憶、資安與研究優先的開發流程。"], ["multica-ai/andrej-karpathy-skills", 239057, "eng", "依 Andrej Karpathy 對 LLM 寫程式的觀察整理成單一 CLAUDE.md，改善 Claude Code 行為。"], ["DietrichGebert/ponytail", 206159, "eng", "讓 agent 像「最懶的資深工程師」：能不寫的程式就不寫，減少過度設計。"], ["anthropics/skills", 205264, "hub", "Anthropic 官方 Skill 庫：Word、Excel、PPT、PDF 處理、前端設計、Skill 建立器等範例。"], ["nextlevelbuilder/ui-ux-pro-max-skill", 160082, "design", "UI/UX 設計智慧 Skill：跨平台的配色、字型、版面與元件規範。"], ["Graphify-Labs/graphify", 157940, "diagram", "把程式庫連同文件、SQL 結構、設定與 PDF 轉成可查詢的知識圖譜。"], ["garrytan/gstack", 142752, "eng", "Y Combinator 總裁 Garry Tan 的出貨流程：審查、QA、危險指令防護、附證據的 PR。"], ["Leonxlnx/taste-skill", 126519, "design", "給 coding agent「品味」：美術方向、參考圖與瀏覽器實測，避免千篇一律的 AI 頁面。"], ["JuliusBrussee/caveman", 125304, "eng", "「原始人說話」：讓 agent 回答更短、省 token，附本機代理伺服器。"], ["pbakaus/impeccable", 123186, "design", "設計詞彙集：polish、bolder 調整風格，critique、audit 審查，抓出 AI 生成的粗糙設計。"], ["addyosmani/agent-skills", 123139, "eng", "Google 工程師 Addy Osmani 的正式環境等級工程 Skill：規格、測試、效能、發佈。"], ["thedotmack/claude-mem", 122060, "know", "跨對話的持久記憶：記錄 agent 做過的事、用 AI 壓縮，下次自動帶入相關脈絡。"], ["tt-a1i/archify", 104728, "diagram", "把想法、計畫或整個程式庫變成互動圖表或一頁式解答，含 10 種圖與架構診斷。"], ["heygen-com/hyperframes", 96818, "media", "HeyGen 開源的 AI 影片編輯：用 Claude Code / Codex 剪輯素材或重製影片。"], ["Egonex-AI/Understand-Anything", 95699, "diagram", "把任意程式碼轉成可探索、可搜尋、可提問的互動知識圖譜。"], ["career-ops-hq/career-ops", 86970, "biz", "AI 求職代理：掃描職缺、依履歷 1–5 分評分、客製化 ATS 履歷。"], ["OpenMontageInc/OpenMontage", 85998, "media", "代理式影片製作系統：12 條製作流程、100+ 工具、700+ Skill 與製作知識。"], ["cloudflare/security-audit-skill", 82885, "sec", "Cloudflare 出品：多階段安全稽核，產出經獨立驗證、機器可讀的漏洞報告。"], ["mvanhorn/last30days-skill", 81598, "research", "研究任一主題最近 30 天的討論：Reddit、X、YouTube、TikTok、HN、Polymarket 等。"], ["ComposioHQ/awesome-claude-skills", 81153, "hub", "最大的 Claude Skills 精選清單之一，含資源與工具連結。"], ["cathrynlavery/diagram-design", 80061, "diagram", "編輯風格的圖表設計，54 種圖表類型，跨 Claude Code、Codex、Cursor 等使用。"], ["blader/humanizer", 77811, "write", "去除文字中 AI 生成痕跡（套話、過度排比、空洞形容），讓文章更像人寫的。"], ["Nutlope/hallmark", 67961, "design", "反 AI 粗糙感的設計 Skill，適用 Claude Code、Cursor、Codex。"], ["ayghri/i-have-adhd", 65051, "eng", "讓 agent 先講結論、不把答案埋在長篇大論裡，ADHD 友善的輸出格式。"], ["coreyhaines31/marketingskills", 64845, "biz", "行銷 Skill 合集：轉換率優化、文案、SEO、數據分析與成長工程。"], ["emilkowalski/skills", 63344, "design", "知名設計工程師 Emil Kowalski 的 Skill：動畫、互動細節與介面打磨。"], ["Imbad0202/academic-research-skills", 59892, "research", "學術研究全流程：研究→撰寫→審查→修訂→定稿。"], ["K-Dense-AI/scientific-agent-skills", 59791, "research", "把 agent 變成 AI 科學家：177+ 個科學 Skill，涵蓋生資、化學、統計與論文寫作。"], ["hesreallyhim/awesome-claude-code", 59539, "hub", "Claude Code 資源精選：Skill、指令、Hook、工作流程與工具。"], ["obsidianmd/obsidian-skills", 56906, "know", "Obsidian 官方：教 agent 使用 Markdown、Bases、JSON Canvas 等開放格式。"], ["VoltAgent/awesome-openclaw-skills", 54147, "hub", "從 OpenClaw 官方 Skill 註冊表篩選分類的 5,400+ 個 Skill。"], ["sickn33/agentic-awesome-skills", 50958, "hub", "3,000+ 個可重用 Skill，附本機目錄搜尋與安裝工具。"], ["anthropics/claude-plugins-official", 49339, "hub", "Anthropic 官方維護的 Claude Code 外掛目錄，收錄高品質外掛與 Skill。"], ["zhaoxuya520/reverse-skill", 45866, "sec", "逆向工程／授權滲透測試／資安研究的 Skill 路由包。"], ["wshobson/agents", 43303, "eng", "大型外掛集：子代理、Skill、指令，涵蓋各語言開發、維運與架構。"], ["vercel-labs/skills", 42620, "hub", "開放的 Skill 安裝工具：`npx skills` 一行安裝到各家 agent。"], ["Donchitos/Claude-Code-Game-Studios", 42385, "domain", "把 Claude Code 變成遊戲工作室：49 個代理、75 個工作流程 Skill。"], ["github/awesome-copilot", 41898, "hub", "GitHub 官方社群：Copilot 的指令、代理、Skill 與設定集。"], ["alchaincyf/nuwa-skill", 39912, "persona", "女媧.skill：蒸餾任何人的思維方式，包括心智模型、決策捷思與表達風格。"], ["virgiliojr94/book-to-skill", 39856, "know", "把書與文件轉成結構化、按需載入的 Skill，用於學習與應用知識。"], ["VoltAgent/awesome-agent-skills", 37874, "hub", "1,000+ 個來自官方團隊與社群的 Skill，跨 Claude Code、Codex、Gemini CLI。"], ["mukul975/Anthropic-Cybersecurity-Skills", 37249, "sec", "817 個結構化資安 Skill，對應 MITRE ATT&CK、NIST CSF 等 6 個框架。"], ["elementalsouls/Claude-BugHunter", 36037, "sec", "漏洞獵捕與紅隊 Skill 包：85 個 Skill、16 個指令、681 個已揭露報告模式。"], ["vercel-labs/agent-skills", 35570, "hub", "Vercel 官方 Skill：React／Next.js 最佳實務、網頁設計規範、部署。"], ["AgriciDaniel/claude-seo", 34977, "biz", "全方位 SEO Skill：29 個子 Skill、20 個子代理，涵蓋技術 SEO、結構化資料、GEO。"], ["mksglu/context-mode", 34961, "know", "把工具輸出留在 context 之外的本機外掛，用 SQLite 全文檢索按需取回。"], ["davila7/claude-code-templates", 34867, "hub", "Claude Code 元件註冊表與 CLI：代理、指令、Skill、Hook、MCP 一次安裝。"], ["zarazhangrui/frontend-slides", 33963, "media", "用 coding agent 的前端能力做出漂亮的網頁簡報。"], ["alchaincyf/huashu-design", 31794, "design", "花叔設計：一句話產出網頁、App 原型、宣傳圖、小紅書圖文、PPTX，含 92 種風格庫。"], ["alirezarezvani/claude-skills", 31004, "hub", "410+ 個 Skill 與 120+ 個代理，涵蓋工程、行銷、產品、法遵等職能。"], ["op7418/guizang-ppt-skill", 30977, "media", "歸藏的 HTML 簡報 Skill：雜誌風與瑞士風版型、配圖提示詞、社群封面。"], ["wheresryan22/anatomy", 30678, "diagram", "產生機械與複雜系統的精細互動等角剖面插圖。"], ["NVIDIA/SkillSpector", 29035, "sec", "NVIDIA 出品的 Skill 安全掃描器：偵測惡意模式、提示注入、資料外洩風險。"], ["phuryn/pm-skills", 28573, "biz", "產品經理 Skill 市集：100+ 個 Skill，從探索、策略、執行到上市與成長。"], ["OthmanAdi/planning-with-files", 28407, "eng", "用 Markdown 檔案做持久規劃：長任務不怕中斷，清除對話後也能接續。"], ["JimLiu/baoyu-skills", 28262, "media", "寶玉的內容創作 Skill：文章配圖、封面、小紅書圖卡、多平台發文。"], ["agentskills/agentskills", 27941, "hub", "Agent Skills 開放標準的規範與文件（SKILL.md 格式的官方定義）。"], ["heydamir/unslop", 27081, "design", "把「vibe coding」出來、很有 AI 感的介面，改成經過設計的介面。"], ["titanwings/distilly", 27047, "persona", "Distilly（原同事.skill）：把同事或任何人的思考方式蒸餾成可重用 Skill。"], ["lemomo-ai/lemo-opuscar", 26497, "media", "用程式碼做的電影風格工具箱：99 種現成風格，可自訂。"], ["google/skills", 25709, "hub", "Google 官方 Skill：Google 產品與技術（Cloud、Firebase、Gemini API 等）。"], ["google/elephant-goldfish-model", 25600, "eng", "Google 開源：讓 agent 協助設計與審查軟體架構的外掛。"], ["Vincentwei1021/video-shotcraft", 25467, "media", "用 Remotion 做電影感產品宣傳片：124 張鏡頭配方卡、150 種動態預覽。"], ["op7418/Humanizer-zh", 24498, "write", "Humanizer 的中文版，去除中文文本的 AI 味。"], ["latent-spaces/brag", 23616, "media", "一個指令把剛做好的專案變成可分享的發表短影片。"], ["KKKKhazix/khazix-skills", 22837, "write", "數字生命卡茲克的 Skill 合集：目標定義、寫作風格、內容分析等。"], ["wanshuiyin/Auto-claude-code-research-in-sleep", 20520, "research", "ARIS：睡覺時自動做 ML 研究，跨模型互審、發想點子、跑實驗。"], ["teng-lin/notebooklm-py", 20513, "research", "NotebookLM 的非官方 Python API 與 Skill，程式化操作筆記本、來源與語音摘要。"], ["microsoft/SkillOpt", 19695, "hub", "微軟研究：依執行軌跡自動優化自然語言 Skill 的文字空間優化器。"], ["muratcankoylan/Agent-Skills-for-Context-Engineering", 18494, "eng", "Context engineering 與多代理架構的 Skill 集，用於打造正式環境的 agent 系統。"], ["janestreet/agent_skills", 17383, "eng", "Jane Street 公開的 agent Skill（OCaml 與內部工程實務）。"], ["google-labs-code/stitch-skills", 17047, "design", "搭配 Google Stitch MCP 的 UI 設計 Skill 庫。"], ["nidhinjs/prompt-master", 16668, "write", "替任何 AI 工具寫出精準的提示詞，減少來回修改浪費的 token。"], ["travisvn/awesome-claude-skills", 16026, "hub", "Claude Skills 精選清單，偏重 Claude Code 工作流程。"], ["yusufkaraaslan/Skill_Seekers", 15424, "know", "把文件網站、GitHub 專案與 PDF 自動轉成 Claude Skill，並偵測內容衝突。"], ["Orchestra-Research/AI-Research-SKILLs", 15066, "research", "AI 研究與工程 Skill 庫：訓練、微調、評測、推論部署。"], ["gamedev-skills/awesome-gamedev-agent-skills", 13711, "domain", "79 個遊戲開發 Skill：Godot、Unity、Unreal、Roblox、three.js、Phaser 等。"], ["jakubkrehel/skills", 13710, "design", "幫助打造精緻介面的 Skill 合集。"], ["kangarooking/cangjie-skill", 13606, "know", "倉頡.skill：把書、長影片、Podcast 蒸餾成可執行的 Skill。"], ["Jeffallan/claude-skills", 12623, "eng", "72 個全端開發專業 Skill，讓 Claude Code 成為各技術棧的結對夥伴。"], ["Jakeschincariol/instagram-agent-skill", 12452, "biz", "13 個經營 Instagram 的 Skill：Reels 鉤子公式、爆款研究、文案檢查。"], ["SnailSploit/Claude-Red", 11959, "sec", "攻擊型資安 Skill 庫，每個 Skill 皆為結構化 SKILL.md。"], ["chuspeeism/dashi-ppt-skill", 11598, "media", "產生可在瀏覽器編輯的簡報，多種主題，可匯出 HTML、PDF、PPTX。"], ["nicobailon/visual-explainer", 11582, "diagram", "產生 HTML 頁面或投影片，用於圖解、Diff 審查、計畫稽核與專案回顧。"], ["Jakeschincariol/day-trader-skill", 11226, "domain", "11 個當沖 Skill：掃描大量 K 線、追蹤新聞、進出場時機與交易回放。"], ["Agents365-ai/drawio-skill", 11167, "diagram", "把自然語言、Terraform／K8s、SQL、OpenAPI 等轉成可編輯的 draw.io 圖。"], ["alchaincyf/zhangxuefeng-skill", 10879, "persona", "張雪峰.skill：升學志願、考研與職涯規劃的思維框架（由女媧.skill 生成）。"], ["kaomei/stickman-video-director", 10251, "media", "把腳本變成火柴人動畫影片，適合無露臉 YouTube、Shorts、TikTok。"], ["tradermonty/claude-trading-skills", 10108, "domain", "股票投資 Skill：市場分析、技術圖表、經濟日曆、選股器。"], ["zenstory-ai/oh-story-claudecode", 9209, "write", "網路小說寫作 Skill 包：掃榜、拆文、大綱、連載、伏筆追蹤、去 AI 味。"], ["ScrapeCreators/social-media-research-skills", 8964, "research", "社群研究：異常爆紅貼文、留言挖掘、競品拆解、廣告庫與趨勢。"], ["SimoneAvogadro/android-reverse-engineering-skill", 8868, "sec", "支援 Android App 逆向工程的 Claude Code Skill。"], ["danyuchn/asd-ste100-skill", 7218, "write", "用 ASD-STE100 簡化技術英文規則，改寫含糊的英文指令。"], ["alchaincyf/darwin-skill", 7199, "hub", "達爾文.skill：自動評估→改進→測試→保留或回滾，讓 Skill 持續進化。"], ["SawyerHood/dev-browser", 6769, "eng", "讓 agent 能操作網頁瀏覽器，做前端測試與網頁操作。"]];
 const WK = {};
+const EX = {"obra/superpowers": {"prompt": "我想幫專案加上「支援斷點續傳的檔案上傳」功能，請先和我腦力激盪邊界條件、寫出實作計畫，再用 TDD 逐步完成並做最後的 Code Review。", "install": "npx skills add obra/superpowers", "tip": "適合中大型功能開發，讓 agent 按規劃→測試→實作→審查的紀律推進。"}, "DietrichGebert/ponytail": {"prompt": "幫我加上一個簡單的 CSV 匯出按鈕，請用最精簡、不引入多餘抽象層的方式實作，能複用現有函式就不要重寫。", "install": "npx skills add DietrichGebert/ponytail", "tip": "當你覺得 AI 總是寫出一堆用不到的 factory 與過度設計時特別好用。"}, "anthropics/skills": {"prompt": "請讀取這份 Q3 營收報表 Excel，整理出各部門成長率，並產出一份 8 頁的正式簡報 PPTX 與重點摘要 PDF。", "install": "npx skills add anthropics/skills", "tip": "Anthropic 官方範例庫，處理 Word / Excel / PPT / PDF 與建立自訂 Skill 的首選起點。"}, "garrytan/gstack": {"prompt": "我要把這個付款模組的分支準備發 PR，請執行完整程式碼審查、QA 測試清單、檢查有無危險指令，並整理一份附測試證據的 PR 說明。", "install": "npx skills add garrytan/gstack", "tip": "適合上線前把關與自動化 PR 審查，大幅降低出貨踩雷風險。"}, "Leonxlnx/taste-skill": {"prompt": "幫我重新設計這個獨立咖啡館的品牌首頁，參考紙感雜誌排版與溫暖大地色系，完成後請實際開啟瀏覽器檢查視覺細節並修正跑版。", "install": "npx skills add Leonxlnx/taste-skill", "tip": "前端切版最怕紫黑漸層 AI 味，這個 Skill 會強制建立美術方向並實測畫面。"}, "addyosmani/agent-skills": {"prompt": "請針對我們的電商結帳頁撰寫技術規格、補齊關鍵路徑測試，並分析 Core Web Vitals 效能瓶頸後提出發佈檢查清單。", "install": "npx skills add addyosmani/agent-skills", "tip": "偏重正式環境工程品質，適合對效能與可維護性有高標準的網頁專案。"}, "pbakaus/impeccable": {"prompt": "請用 critique 與 audit 審查目前的儀表板介面，列出看起來生硬或像 AI 生成的地方，再用 polish 幫我優化間距、字體層次與互動回饋。", "install": "npx skills add pbakaus/impeccable", "tip": "用設計詞彙（polish / bolder / critique / audit）精準指揮 agent 微調介面質感。"}, "thedotmack/claude-mem": {"prompt": "我們上週討論過這個專案的認證重構決策，請從長期記憶中調出當時決定的 Token 過期策略，接著實作 Refresh 流程。", "install": "npx skills add thedotmack/claude-mem", "tip": "跨對話保留專案脈絡與偏好，開新對話也不用重新交代背景。"}, "tt-a1i/archify": {"prompt": "請掃描整個程式碼庫，分析前端、API Gateway 與資料庫之間的資料流，畫出一張可互動的架構圖並標出潛在單點故障。", "install": "npx skills add tt-a1i/archify", "tip": "接手陌生專案或準備技術分享時，快速產出互動式架構圖解。"}, "heygen-com/hyperframes": {"prompt": "幫我做一支 30 秒的產品發表直式短片：前 5 秒用大字報拋出痛點，中間穿插介面操作畫面，結尾加上品牌 Logo 動態與字幕。", "install": "npx skills add heygen-com/hyperframes", "tip": "用 HTML/CSS 時間軸做影片剪輯與動態圖表，能直接精準調幀並輸出 MP4。"}, "Egonex-AI/Understand-Anything": {"prompt": "把這個後端專案轉成互動式知識圖譜，我想點擊任一模組就能看到它的相依關係、主要入口與設計意圖。", "install": "npx skills add Egonex-AI/Understand-Anything", "tip": "適合快速搞懂大型開源專案或公司遺留系統的內部脈絡。"}, "career-ops-hq/career-ops": {"prompt": "讀取我的履歷檔，幫我比對這 5 個資深後端工程師職缺，逐一打出 1–5 分匹配度，並為最高分的職缺客製化一版通過 ATS 篩選的履歷。", "install": "npx skills add career-ops-hq/career-ops", "tip": "系統化管理投遞流程，避免一份公版履歷海投石沉大海。"}, "OpenMontageInc/OpenMontage": {"prompt": "我想製作一支 60 秒的 App 功能介紹影片，請從腳本分鏡、旁白節奏、畫面轉場到剪輯流程幫我規劃並生成可執行的製作管線。", "install": "npx skills add OpenMontageInc/OpenMontage", "tip": "適合需要多步驟自動化產片的創作者與行銷團隊。"}, "cloudflare/security-audit-skill": {"prompt": "請對這個 API 服務執行多階段安全稽核，重點檢查認證繞過、SQL 注入與權限提升風險，只回報經過獨立驗證的真實漏洞報告。", "install": "npx skills add cloudflare/security-audit-skill", "tip": "著重「獨立驗證」與降低誤報，產出結構化、可追蹤的資安報告。"}, "mvanhorn/last30days-skill": {"prompt": "幫我整理最近 30 天 Reddit、X、Hacker News 與 YouTube 上大家對「本地端跑開源模型」討論最熱的痛點與共識。", "install": "npx skills add mvanhorn/last30days-skill", "tip": "快速掌握跨平台近一個月的真實社群輿情，比傳統搜尋更貼近現場聲音。"}, "ComposioHQ/awesome-claude-skills": {"prompt": "我想找能處理資料庫遷移或自動化寫測試的現成 Skill，請幫我從這份清單裡挑出最熱門的 3 個並比較差異。", "install": "瀏覽清單：https://github.com/ComposioHQ/awesome-claude-skills", "tip": "大型精選目錄，適合先來這裡挖寶，找到喜歡的 Skill 再個別安裝。"}, "cathrynlavery/diagram-design": {"prompt": "把我們公司的新人入職 30-60-90 天流程，畫成一張雜誌編輯風格的時間軸與權責對照圖，配色柔和、可直接放進內部手冊。", "install": "npx skills add cathrynlavery/diagram-design", "tip": "內建 54 種編輯部等級圖表版型，比預設 Mermaid 圖表更有設計感。"}, "blader/humanizer": {"prompt": "請幫我潤飾這篇英文產品更新公告，去掉空洞的形容詞、過度排比與典型 AI 套話，保留務實、像工程師親手寫的口吻。", "install": "npx skills add blader/humanizer", "tip": "英文文章去 AI 味經典工具（中文文章建議搭配 Humanizer-zh）。"}, "ayghri/i-have-adhd": {"prompt": "幫我解釋 OAuth 2.0 PKCE 流程：第一句直接講結論，下面最多用 3 個條列重點和一張迷你流程表，不要長篇大論。", "install": "npx skills add ayghri/i-have-adhd", "tip": "強制結論先行、短句分層，讀技術解答時能省下大量專注力。"}, "coreyhaines31/marketingskills": {"prompt": "檢視我們 SaaS 首頁的標題與定價頁文案，從轉換率優化（CRO）與 SEO 角度提出 5 個具體改寫版本並說明理由。", "install": "npx skills add coreyhaines31/marketingskills", "tip": "涵蓋轉換率、文案、SEO 與成長實驗，適合獨立開發者補齊行銷思維。"}, "emilkowalski/skills": {"prompt": "這個抽屜選單開合的動畫感覺有點生硬，請幫我調整成自然的彈簧物理曲線、加上微互動細節，並確保支援 prefers-reduced-motion。", "install": "npx skills add emilkowalski/skills", "tip": "專注於微互動與絲滑動畫質感，讓網頁從「能用」升級到「手感極佳」。"}, "K-Dense-AI/scientific-agent-skills": {"prompt": "請分析這份臨床實驗 CSV 數據的顯著性差異，選擇合適的統計檢定方法、繪製發表等級圖表，並起草 Methods 與 Results 段落。", "install": "npx skills add K-Dense-AI/scientific-agent-skills", "tip": "涵蓋生資、化學、統計與論文寫作等 177+ 個科學領域專業流程。"}, "hesreallyhim/awesome-claude-code": {"prompt": "我想替 Claude Code 設定自動格式化 Hook 與常用的 slash command，請從這份資源庫幫我找幾個高星範例參考。", "install": "瀏覽清單：https://github.com/hesreallyhim/awesome-claude-code", "tip": "Claude Code 生態百科，不只有 Skill，還收錄 Hook、指令與工作流。"}, "obsidianmd/obsidian-skills": {"prompt": "幫我整理筆記庫裡的 30 篇讀書筆記，補上標準 YAML frontmatter 屬性、建立 Obsidian Bases 索引表，並畫成一張 JSON Canvas 關聯圖。", "install": "npx skills add obsidianmd/obsidian-skills", "tip": "Obsidian 官方出品，完全遵守開放格式，不會弄壞你的 Vault 結構。"}, "VoltAgent/awesome-openclaw-skills": {"prompt": "我想找能整合行事曆與每日自動晨報的 OpenClaw Skill，請從這個分類清單中推薦最合適的候選項目。", "install": "瀏覽清單：https://github.com/VoltAgent/awesome-openclaw-skills", "tip": "收錄 5,400+ 個篩選分類過的 OpenClaw 生態 Skill，適合按領域挖寶。"}, "sickn33/agentic-awesome-skills": {"prompt": "我想在專案裡快速安裝一組 DevOps 與 Docker 除錯相關的可重用 Skill，請透過它的本機目錄搜尋並列出推薦項目。", "install": "npx skills add sickn33/agentic-awesome-skills", "tip": "超大型可重用 Skill 集合，附帶本機搜尋與安裝工具，找現成輪子很方便。"}, "wshobson/agents": {"prompt": "啟動這個專案的架構師與資料庫審查子代理，分別評估我們微服務拆分方案與 PostgreSQL 索引設計，再彙整成一份行動清單。", "install": "npx skills add wshobson/agents", "tip": "跨語言開發與維運的大型角色外掛庫，適合需要多專長協作的專案。"}, "vercel-labs/skills": {"prompt": "我想把 GitHub 上的某個 Skill 一次安裝到 Claude Code、Cursor 與 Codex，請用 npx skills 指令幫我完成安裝與管理。", "install": "npx skills add <owner/repo>", "tip": "目前最通用的跨平台 Skill 安裝 CLI，本排行榜多數專案都靠它一行安裝。"}, "github/awesome-copilot": {"prompt": "請參考 GitHub 官方社群的設定範例，幫我們的 TypeScript 團隊建立一份專屬的 Copilot custom instructions 與程式碼審查提示。", "install": "瀏覽清單：https://github.com/github/awesome-copilot", "tip": "GitHub Copilot 使用者必看，包含大量官方與社群驗證過的設定模板。"}, "alchaincyf/nuwa-skill": {"prompt": "我附上這位產品大師的 10 篇訪談與文章，請用女媧.skill 蒸餾出他的心智模型、決策原則與表達風格，打包成一個我可以隨時請教的專屬 Skill。", "install": "npx skills add alchaincyf/nuwa-skill", "tip": "中文圈最紅的人物思維蒸餾框架，把名家或專家的思考方式變成可重複呼叫的顧問。"}, "virgiliojr94/book-to-skill": {"prompt": "這是我整理好的《設計心理學》重點筆記，請把它轉成一個結構化、按情境按需載入的 Skill，讓我以後做介面評審時能直接套用書中原則。", "install": "npx skills add virgiliojr94/book-to-skill", "tip": "把書本知識從「讀完就忘」變成「做決策時自動觸發的工作指南」。"}, "VoltAgent/awesome-agent-skills": {"prompt": "我正在比較不同官方團隊釋出的 Agent Skills，請幫我從這份跨工具清單中整理出 Anthropic、Google、Vercel 與 Cloudflare 的核心 Skill。", "install": "瀏覽清單：https://github.com/VoltAgent/awesome-agent-skills", "tip": "收錄 1,000+ 官方與社群 Skill，跨 Claude Code、Codex、Gemini CLI 皆可參考。"}, "elementalsouls/Claude-BugHunter": {"prompt": "這是一個授權測試範圍內的 Web 應用原始碼，請依照 BugHunter 的 681 種已揭露漏洞模式，幫我排查 SSRF、IDOR 與認證邏輯漏洞。", "install": "npx skills add elementalsouls/Claude-BugHunter", "tip": "適合授權賞金獵人與紅隊研究人員系統化排查常見漏洞模式。"}, "vercel-labs/agent-skills": {"prompt": "請依照 Vercel 官方 React / Next.js 最佳實務審查這個 App Router 專案，抓出不必要的 Client Component 與資料抓取瀑布流問題。", "install": "npx skills add vercel-labs/agent-skills", "tip": "寫 Next.js / React 專案幾乎必裝，能大幅減少過時寫法與效能地雷。"}, "davila7/claude-code-templates": {"prompt": "幫我用 claude-code-templates CLI 為這個全端專案一次安裝適合的 MCP 伺服器、Git commit Hook 與前端審查代理。", "install": "npx claude-code-templates@latest", "tip": "一站式元件註冊表與 CLI，快速替新專案配齊整套 Claude Code 開發環境。"}, "alchaincyf/huashu-design": {"prompt": "幫我做一組「極簡日式茶具品牌」的活動宣傳網頁與 4 張小紅書介紹圖卡，請從風格庫挑選溫潤侘寂風並保持視覺一致。", "install": "npx skills add alchaincyf/huashu-design", "tip": "內建 92 種風格庫，從網頁原型、社群圖卡到 PPTX 都能快速定調。"}, "alirezarezvani/claude-skills": {"prompt": "我們即將推出歐洲市場的訂閱服務，請呼叫裡面的產品與法遵相關 Skill，幫我盤點 GDPR 隱私條款與定價策略清單。", "install": "npx skills add alirezarezvani/claude-skills", "tip": "跨職能超大型 Skill 庫，涵蓋工程以外的行銷、產品、法務與營運。"}, "op7418/guizang-ppt-skill": {"prompt": "把這份 2,000 字的年度 AI 趨勢報告，做成一份 12 頁瑞士國際主義風格的 HTML 簡報，每頁只留核心觀點並附上配圖提示詞。", "install": "npx skills add op7418/guizang-ppt-skill", "tip": "雜誌風與瑞士風版型質感極佳，適合需要高審美簡報與社群封面的場合。"}, "wheresryan22/anatomy": {"prompt": "請幫我繪製一張「機械式鍵盤熱插拔軸體與多層消音結構」的互動等角剖面圖，讓滑鼠懸停在每一層時顯示材質與功能說明。", "install": "npx skills add wheresryan22/anatomy", "tip": "專門製作精細等角剖面拆解圖，硬體產品介紹或科普解說效果非常驚豔。"}, "NVIDIA/SkillSpector": {"prompt": "在我安裝這個從網路下載的第三方 Skill 之前，請用 SkillSpector 完整掃描裡面的 SKILL.md 與所有腳本，檢查有無提示注入或竊取環境變數的行為。", "install": "git clone https://github.com/NVIDIA/SkillSpector", "tip": "安裝陌生第三方 Skill 前的安全守門員，NVIDIA 官方出品。"}, "phuryn/pm-skills": {"prompt": "我們想為現有筆記 App 推出「團隊協作空間」，請用 PM Skill 幫我產出機會評估樹、PRD 草案、MVP 範圍切分與上市衡量指標。", "install": "npx skills add phuryn/pm-skills", "tip": "完整覆蓋產品經理從探索、策略到上市成長的 100+ 個專業框架。"}, "OthmanAdi/planning-with-files": {"prompt": "這是一個會跨好幾天的資料遷移大任務，請建立 task_plan.md、findings.md 與 progress.md 來追蹤進度，確保每次重開對話都能無縫接手。", "install": "npx skills add OthmanAdi/planning-with-files", "tip": "把規劃寫進硬碟裡的 Markdown 檔案，解決長對話 context 爆滿失憶的問題。"}, "JimLiu/baoyu-skills": {"prompt": "我剛寫完一篇關於 AI 工作流的長文，請幫我產出文章首圖封面、3 張重點金句圖卡，並改寫成適合不同社群平台的短文版本。", "install": "npx skills add JimLiu/baoyu-skills", "tip": "自媒體與技術部落客的一站式內容配圖、封面與多平台分發工具包。"}, "agentskills/agentskills": {"prompt": "我想自己寫一個能同時相容 Claude Code、Codex 與 Gemini CLI 的開源 Skill，請依照 Agent Skills 官方規範幫我檢查 SKILL.md 的 frontmatter 與目錄結構。", "install": "參考規範：https://github.com/agentskills/agentskills", "tip": "撰寫與發佈自訂 Skill 時的官方標準參考文件。"}, "titanwings/distilly": {"prompt": "這是我和資深架構師過去幾個月的 Code Review 留言紀錄，請用 Distilly 萃取出他看程式的檢查習慣與品味，做成團隊共用的審查 Skill。", "install": "npx skills add titanwings/distilly", "tip": "原名「同事.skill」，把團隊高手的隱性經驗蒸餾成可傳承的 Skill。"}, "heydamir/unslop": {"prompt": "這是我剛剛 vibe coding 做出來的原型頁面，看起來滿滿的 AI 樣板感，請用 unslop 幫我去掉多餘漸層、卡片陰影與罐頭排版，改成乾淨耐看的設計。", "install": "npx skills add heydamir/unslop", "tip": "專治「一眼 AI 生成」的粗糙網頁，快速把原型救回專業設計水準。"}, "google/skills": {"prompt": "我要在這個 Web 應用串接 Gemini API 結構化輸出與 Firebase Auth，請依照 Google 官方 Skill 的最新 SDK 寫法幫我實作。", "install": "npx skills add google/skills", "tip": "避免 AI 寫出過時的 Google Cloud / Firebase / Gemini 舊版 API 語法。"}, "google/elephant-goldfish-model": {"prompt": "在我們開始重寫訂單計費系統前，請先協助審查這份架構設計提案，點出資料一致性風險與未來擴展瓶頸。", "install": "git clone https://github.com/google/elephant-goldfish-model", "tip": "Google 開源的架構設計與審查外掛，讓 agent 幫你守住系統架構邊界。"}, "Vincentwei1021/video-shotcraft": {"prompt": "請從鏡頭配方卡中挑出 5 種適合科技產品發表的運鏡節奏，用 Remotion 幫我組出一支 20 秒、帶電影景深感的軟體展示片。", "install": "npx skills add Vincentwei1021/video-shotcraft", "tip": "124 張鏡頭配方卡直接套用，不懂剪輯也能用程式碼做出有電影感的宣傳片。"}, "op7418/Humanizer-zh": {"prompt": "請幫我改寫這篇繁體中文技術心得，去掉「值得注意的是、總而言之、不僅如此」這類翻譯腔與 AI 結構套話，改得像真人在部落格聊天。", "install": "npx skills add op7418/Humanizer-zh", "tip": "中文寫作去 AI 味神器，特別適合長文部落格、電子報與產品故事。"}, "latent-spaces/brag": {"prompt": "我剛做完這個開源小工具的 v1.0，請讀一下 README 和主要畫面，直接幫我生成一支 15 秒適合發到 X / Threads 炫耀成果的發表短影片。", "install": "npx skills add latent-spaces/brag", "tip": "做完 side project 最懶得剪發表影片時，一行指令幫你生出可分享的成果片。"}, "KKKKhazix/khazix-skills": {"prompt": "幫我用這套內容分析與寫作風格 Skill，拆解最近三篇爆紅 AI 評測文章的敘事結構，並幫我的新題目定出清楚的切入角度。", "install": "npx skills add KKKKhazix/khazix-skills", "tip": "適合科技內容創作者整理選題、校準目標與打磨敘事風格。"}, "teng-lin/notebooklm-py": {"prompt": "幫我透過 notebooklm-py 建立一個新的研究筆記本，批次匯入這 8 篇 PDF 論文與網頁連結，並自動生成一份雙人對話式的語音摘要。", "install": "pip install notebooklm-py", "tip": "把 NotebookLM 變成可程式化、可自動批次同步資料的研究管線。"}, "wanshuiyin/Auto-claude-code-research-in-sleep": {"prompt": "我要在這個小型資料集上測試 3 種新的資料增強策略，請在我睡覺時自動設計實驗、跑完訓練、記錄指標並用跨模型互審整理明早的研究報告。", "install": "git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep", "tip": "自動化 ML 實驗助手，把重複調參與跑對照實驗交給夜間自動排程。"}, "microsoft/SkillOpt": {"prompt": "我這個自訂的程式碼審查 Skill 最近常漏抓非同步錯誤，請根據這 10 份歷史執行軌跡，自動幫我優化 SKILL.md 的文字指令。", "install": "git clone https://github.com/microsoft/SkillOpt", "tip": "用真實執行紀錄反推並自動改良 Skill 提示詞，比人工盲猜更精準。"}, "muratcankoylan/Agent-Skills-for-Context-Engineering": {"prompt": "我們的客服多代理系統在長對話後準確率明顯下降，請用 Context Engineering Skill 幫我重構記憶壓縮、工具描述與子代理交接架構。", "install": "npx skills add muratcankoylan/Agent-Skills-for-Context-Engineering", "tip": "打造正式環境 AI Agent 系統的必讀實務，專攻 Context 設計與多代理協作。"}, "janestreet/agent_skills": {"prompt": "請依照 Jane Street 的工程實務與型別安全思維，幫我審查這段 OCaml 模組的狀態機設計，確保所有非法狀態在編譯期就無法表示。", "install": "npx skills add janestreet/agent_skills", "tip": "頂級量化機構公開的工程實務 Skill，對函數式程式設計與嚴謹型別設計極有啟發。"}, "google-labs-code/stitch-skills": {"prompt": "搭配 Stitch MCP 幫我產出一個極簡記帳 App 的 3 個核心畫面（總覽、記一筆、月報表），並輸出一致的元件與色票規格。", "install": "npx skills add google-labs-code/stitch-skills", "tip": "搭配 Google Stitch MCP 快速探索多組高完成度 UI 畫面。"}, "nidhinjs/prompt-master": {"prompt": "我想寫一個給客服系統用的分類提示詞，需要嚴格輸出 JSON 並處理模糊客訴，請幫我優化成精準、省 token 且不易漂移的 Prompt。", "install": "npx skills add nidhinjs/prompt-master", "tip": "與其自己反覆試錯浪費 token，不如先用它把提示詞一次寫準。"}, "travisvn/awesome-claude-skills": {"prompt": "我想幫 Claude Code 挑幾個實用的 Git 工作流與文件生成 Skill，請幫我從這份清單整理前 5 個值得安裝的專案。", "install": "瀏覽清單：https://github.com/travisvn/awesome-claude-skills", "tip": "偏重 Claude Code 日常開發工作流的精選目錄。"}, "yusufkaraaslan/Skill_Seekers": {"prompt": "把這份內部 API 文件網站與 SDK 的 GitHub repo 自動抓下來轉成一個 Claude Skill，並幫我檢查文件跟實際程式碼有沒有互相矛盾的地方。", "install": "git clone https://github.com/yusufkaraaslan/Skill_Seekers", "tip": "快速把冷門框架文件或公司內部手冊變成 Skill，還能順便抓出過時文件衝突。"}, "Orchestra-Research/AI-Research-SKILLs": {"prompt": "我要用 LoRA 微調一個 7B 開源模型並部署到 vLLM，請依照這套研究 Skill 幫我規劃資料配比、訓練超參數、評測基準與推論量化方案。", "install": "npx skills add Orchestra-Research/AI-Research-SKILLs", "tip": "涵蓋模型訓練、微調、評測到推論部署的完整 AI 工程知識庫。"}, "jakubkrehel/skills": {"prompt": "幫我打磨這個設定頁面的表單互動、焦點樣式與空狀態設計，讓細節看起來像一線設計團隊做的原生應用。", "install": "npx skills add jakubkrehel/skills", "tip": "專注介面精細度與視覺收邊，適合最後一哩路的 UI 打磨。"}, "gamedev-skills/awesome-gamedev-agent-skills": {"prompt": "我正在用 Godot 4 做一款 2D 平台跳躍遊戲，請從這 79 個遊戲開發 Skill 中套用角色物理手感與狀態機最佳實務。", "install": "npx skills add gamedev-skills/awesome-gamedev-agent-skills", "tip": "涵蓋 Godot、Unity、Unreal、Three.js、Phaser 等主流引擎的獨立遊戲開發神隊友。"}, "kangarooking/cangjie-skill": {"prompt": "這是一支 90 分鐘的系統架構演講逐字稿，請用倉頡.skill 把講者的核心方法論與檢查步驟蒸餾成一個可直接執行的 Skill。", "install": "npx skills add kangarooking/cangjie-skill", "tip": "把長影片、Podcast 與書籍內容壓縮成真正能在工作裡派上用場的 Skill。"}, "Jeffallan/claude-skills": {"prompt": "我現在要同時改寫 React 前端表單、FastAPI 後端驗證與 PostgreSQL migration，請切換對應的技術棧 Skill 當我的結對工程師。", "install": "npx skills add Jeffallan/claude-skills", "tip": "內含 72 個全端細分領域 Skill，一人開發全端專案時特別省心。"}, "Jakeschincariol/instagram-agent-skill": {"prompt": "我要拍一支介紹自製烘焙咖啡的 30 秒 Reels，請用鉤子公式給我 5 個前 3 秒開場腳本，並檢查我的貼文文案會不會太像廣告。", "install": "npx skills add Jakeschincariol/instagram-agent-skill", "tip": "13 個專為 Instagram 與短影音設計的營運 Skill，快速拆解爆款節奏。"}, "SnailSploit/Claude-Red": {"prompt": "在我們自建的靶機練習環境中，請整理從資訊蒐集、服務枚舉到橫向移動的標準紅隊評估檢查清單與紀錄格式。", "install": "npx skills add SnailSploit/Claude-Red", "tip": "結構化的攻擊型資安與紅隊演練知識庫（請僅用於授權環境與靶機）。"}, "chuspeeism/dashi-ppt-skill": {"prompt": "幫我做一份 10 頁的專案提案簡報，生成後讓我可以在瀏覽器裡直接微調文字與版面，最後一鍵匯出成 PDF 和 PPTX。", "install": "npx skills add chuspeeism/dashi-ppt-skill", "tip": "最大亮點是「能在瀏覽器裡直接編輯修改」，解決 AI 簡報微調麻煩的痛點。"}, "nicobailon/visual-explainer": {"prompt": "請針對這次重構的 git diff 產出一頁互動式 HTML 圖解報告，視覺化呈現改了哪些模組、資料流變化與需要重點審查的風險處。", "install": "npx skills add nicobailon/visual-explainer", "tip": "把枯燥的 Diff、設計計畫或專案回顧變成一目了然的視覺化網頁簡報。"}, "Jakeschincariol/day-trader-skill": {"prompt": "幫我整理今日開盤前重要財經新聞與這 5 檔關注標的的關鍵支撐壓力位，並建立一份盤後交易回放與紀律檢討表。", "install": "npx skills add Jakeschincariol/day-trader-skill", "tip": "協助整理 K 線觀察、新聞追蹤與交易覆盤流程（投資決策仍須自行判斷）。"}, "Agents365-ai/drawio-skill": {"prompt": "請讀取這個目錄下的 Terraform 與 Kubernetes YAML 設定檔，自動產出一份標準 AWS 架構的 .drawio 檔案讓我用 draw.io 繼續編輯。", "install": "npx skills add Agents365-ai/drawio-skill", "tip": "直接輸出可二次編輯的 draw.io 原生格式，不用自己一格一格拖方塊。"}, "alchaincyf/zhangxuefeng-skill": {"prompt": "我目前是大三電機系、GPA 中上，猶豫要直接就業還是考研究所，請用張雪峰的務實視角幫我拆解不同選擇的投入產出與就業出路。", "install": "npx skills add alchaincyf/zhangxuefeng-skill", "tip": "女媧.skill 的代表性示範作品，展現人物思維蒸餾在職涯與升學諮詢上的效果。"}, "kaomei/stickman-video-director": {"prompt": "把我這段 300 字的「複利效應」科普口播稿，轉成一支節奏明快的火柴人動畫短片，適合直接上傳 YouTube Shorts。", "install": "npx skills add kaomei/stickman-video-director", "tip": "無露臉知識型短影音神器，只要有腳本就能自動導演火柴人分鏡與動畫。"}, "tradermonty/claude-trading-skills": {"prompt": "請整理本週重要總經數據日曆，並依我設定的營收成長與均線多頭條件，建立一份觀察股清單與技術面摘要。", "install": "npx skills add tradermonty/claude-trading-skills", "tip": "系統化整理市場資訊、技術指標與選股條件的研究輔助套件。"}, "zenstory-ai/oh-story-claudecode": {"prompt": "我想寫一本賽博龐克背景的懸疑連載小說，請幫我設計前 30 章大綱、建立人物與伏筆追蹤表，並起草第一章（注意節奏、去掉 AI 說教味）。", "install": "npx skills add zenstory-ai/oh-story-claudecode", "tip": "長篇網文作者的完整管線，最實用的是「伏筆追蹤」與去 AI 味修文。"}, "ScrapeCreators/social-media-research-skills": {"prompt": "幫我分析同領域這 3 個競品帳號近期的異常爆紅貼文，從留言區挖掘用戶最常抱怨的痛點與高互動選題。", "install": "npx skills add ScrapeCreators/social-media-research-skills", "tip": "用數據拆解社群爆款與真實留言需求，做內容選題或產品調研很有效。"}, "SimoneAvogadro/android-reverse-engineering-skill": {"prompt": "這是一個授權檢測的 Android APK，請協助反編譯後分析其網路請求簽章邏輯、檢查有無硬編碼密鑰與不安全的 WebView 設定。", "install": "npx skills add SimoneAvogadro/android-reverse-engineering-skill", "tip": "行動端資安分析師與逆向研究者的專用工具流，熟悉 APK/Smali 分析步驟。"}, "alchaincyf/darwin-skill": {"prompt": "幫我對現有的「週報生成 Skill」跑一輪達爾文進化：設計 5 組測試案例、評分找出弱點、改寫指令後重測，只保留表現更好的版本。", "install": "npx skills add alchaincyf/darwin-skill", "tip": "把「寫好一個 Skill」變成自動評估→迭代→保留或回滾的演化閉環。"}, "danyuchn/asd-ste100-skill": {"prompt": "請依照 ASD-STE100 簡化技術英文規範，改寫這份設備維修手冊的操作步驟，消除所有歧義與複雜長句。", "install": "npx skills add danyuchn/asd-ste100-skill", "tip": "航太、硬體與技術文件寫作必備，讓英文操作說明達到零誤解標準。"}, "SawyerHood/dev-browser": {"prompt": "啟動本機開發伺服器後，用 dev-browser 打開註冊頁面實際走完一遍表單填寫、驗證錯誤訊息並檢查 Console 有沒有報錯。", "install": "npx skills add SawyerHood/dev-browser", "tip": "讓沒有內建瀏覽器的 coding agent 也能實際操作網頁並做端對端驗證。"}, "mattpocock/skills": {"prompt": "請用 Matt Pocock 的 TypeScript 實戰風格重構這個資料表單元件，消除不必要的 any 與型別斷言，讓型別推導自然流暢。", "install": "npx skills add mattpocock/skills", "tip": "總榜人氣王之一，直接取自 TypeScript 名師日常實戰的 .agents 設定。"}, "affaan-m/ECC": {"prompt": "請依照 ECC 的研究優先流程，先完整調查這個效能退化問題的根因並記錄到記憶檔，再提出最小改動且具安全防護的修補方案。", "install": "npx skills add affaan-m/ECC", "tip": "強調研究優先、直覺規則與長期記憶的全方位 Agent 效能優化系統。"}, "multica-ai/andrej-karpathy-skills": {"prompt": "請套用這份 Karpathy 觀察規則來處理這次重構：改動前先明講假設、只動與任務直接相關的程式碼，並明確定義可驗證的完成條件。", "install": "npx skills add multica-ai/andrej-karpathy-skills", "tip": "極簡但極有效！單一 CLAUDE.md 就能大幅減少 AI 亂改無關檔案與自作主張。"}, "nextlevelbuilder/ui-ux-pro-max-skill": {"prompt": "我要做一個醫療預約管理系統，請先根據產業屬性規劃整套配色、字體比例、元件狀態與無障礙對比規範，再開始切版。", "install": "npx skills add nextlevelbuilder/ui-ux-pro-max-skill", "tip": "先立好設計系統（Design System）再寫畫面，跨 Web / App 風格一致性大幅提升。"}, "Graphify-Labs/graphify": {"prompt": "把這個專案的程式碼、PostgreSQL schema、設定檔與需求 PDF 一起建進知識圖譜，然後回答「修改會員等級會影響到哪些報表查詢？」", "install": "npx skills add Graphify-Labs/graphify", "tip": "不只能索引程式碼，連 SQL 結構與 PDF 規格書都能串成同一個可查詢圖譜。"}, "JuliusBrussee/caveman": {"prompt": "開啟原始人模式幫我查這個 webpack build error：直接給原因跟要改哪一行，不要寒暄也不要重述問題，省 token。", "install": "npx skills add JuliusBrussee/caveman", "tip": "極致精簡回覆長度、省下大量輸出 token，適合高頻除錯與老手開發者。"}, "Nutlope/hallmark": {"prompt": "幫我做一個個人作品集網站，請套用 hallmark 反 AI 粗糙感準則：避免制式三欄卡片、建立清晰的視覺焦點與克制的留白節奏。", "install": "npx skills add Nutlope/hallmark", "tip": "專為 Claude Code / Cursor / Codex 打造的反樣板設計指南。"}, "Imbad0202/academic-research-skills": {"prompt": "我正在準備一篇關於聯邦學習的期刊論文，請協助我從文獻綜述整理、實驗章節起草、模擬審稿人挑毛病到回覆審查意見（Rebuttal）。", "install": "npx skills add Imbad0202/academic-research-skills", "tip": "串起學術論文研究→撰寫→自審→修訂→定稿的完整生命週期。"}, "anthropics/claude-plugins-official": {"prompt": "請幫我瀏覽 Anthropic 官方外掛目錄，找出適合前端開發、GitHub 協作與程式碼品質審查的官方認證外掛。", "install": "瀏覽目錄：https://github.com/anthropics/claude-plugins-official", "tip": "官方維護的高品質 Claude Code 外掛與 Skill 市集，穩定度與安全性最有保障。"}, "zhaoxuya520/reverse-skill": {"prompt": "我手邊有一支授權分析的二進位執行檔，請透過 reverse-skill 路由到合適的靜態分析與動態除錯流程，幫我整理入口點與關鍵加密函式。", "install": "npx skills add zhaoxuya520/reverse-skill", "tip": "依情境自動分流到對應逆向與資安研究子流程的路由包。"}, "Donchitos/Claude-Code-Game-Studios": {"prompt": "我們要從零打造一款 Roguelike 卡牌遊戲，請調度遊戲企劃、數值平衡、美術方向與程式代理，先產出核心玩法原型與數值試算表。", "install": "npx skills add Donchitos/Claude-Code-Game-Studios", "tip": "把單一 AI 變成 49 個分工明確的迷你遊戲工作室，企劃到程式一條龍。"}, "mukul975/Anthropic-Cybersecurity-Skills": {"prompt": "請對應 MITRE ATT&CK 與 NIST CSF 框架，為我們雲端原生架構建立一份資安威脅建模與事件應變（IR）標準作業流程。", "install": "npx skills add mukul975/Anthropic-Cybersecurity-Skills", "tip": "817 個高度結構化的企業級資安 Skill，涵蓋 6 大國際資安合規框架。"}, "AgriciDaniel/claude-seo": {"prompt": "對我們的新官網做一次全面 SEO 與 GEO（生成式引擎優化）健檢：檢查技術 SEO、JSON-LD 結構化資料、內鏈架構與核心頁面內容缺口。", "install": "npx skills add AgriciDaniel/claude-seo", "tip": "同時兼顧傳統搜尋引擎（SEO）與 AI 搜尋引用（GEO）的專業增長套件。"}, "mksglu/context-mode": {"prompt": "這個測試指令會印出 5,000 行 log，請透過 context-mode 把完整輸出留在 SQLite 外部索引，只檢索並回報失敗的那 3 個測試案例。", "install": "npx skills add mksglu/context-mode", "tip": "防止巨量終端機輸出瞬間撐爆 context window，省 token 又讓 AI 保持清醒。"}, "zarazhangrui/frontend-slides": {"prompt": "幫我把這份季末成果回顧做成一份支援鍵盤翻頁、帶流暢過場與程式碼高亮的單檔網頁簡報，直接用瀏覽器就能全螢幕報告。", "install": "npx skills add zarazhangrui/frontend-slides", "tip": "充分發揮 coding agent 寫前端的強項，做出比傳統投影片更靈活的網頁簡報。"}, "lemomo-ai/lemo-opuscar": {"prompt": "幫我從 99 種電影風格中挑選「王家衛霓虹夜色」與「韋斯安德森對稱粉彩」兩種調色與字幕模板，套用到這支網頁動畫場景。", "install": "npx skills add lemomo-ai/lemo-opuscar", "tip": "程式碼驅動的電影調色與視覺風格工具箱，為影片或互動網頁快速注入電影語言。"}};
 
 // 針對紙感主題重新校準的沉穩印刷色票（保留分類識別度，但不刺眼）
 const INK_PALETTE = {
@@ -1347,6 +1463,28 @@ const renderRow = (d, q, showCatPill) => {
   const col = colorOf(d.c);
   const wkHtml = d.wk && d.wk > 0 ? `<span class="wk-delta">+${d.wk.toLocaleString()} / 週</span>` : "";
   const catHtml = showCatPill ? `<span class="cat-pill"><span class="cat-dot" style="background:${col}"></span>${esc(C[d.c][0])}</span>` : "";
+  const ex = EX[d.full] || {
+    prompt: `請套用 ${d.repo} 的工作流程，協助我處理目前的專案任務。`,
+    install: `npx skills add ${d.full}`,
+    tip: ""
+  };
+  const isUrlRef = /^[^：]+：https?:\/\//.test(ex.install);
+  let installHtml = "";
+  if (isUrlRef) {
+    const [prefix, url] = ex.install.split("：");
+    installHtml = `
+      <div class="ex-install-row">
+        <span>${esc(prefix)}：<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a></span>
+      </div>`;
+  } else {
+    installHtml = `
+      <div class="ex-install-row">
+        <code>${esc(ex.install)}</code>
+        <button class="copy-btn" type="button" data-copy="${esc(ex.install)}">複製指令</button>
+      </div>`;
+  }
+  const tipHtml = ex.tip ? `<p class="ex-tip"><strong>編輯註：</strong>${esc(ex.tip)}</p>` : "";
+
   return `
     <article class="ledger-item">
       <div class="item-rank${d.r <= 10 ? " top-badge" : ""}">#${d.r}</div>
@@ -1363,7 +1501,26 @@ const renderRow = (d, q, showCatPill) => {
       <div class="item-aside">
         <span class="star-pill" title="${d.s.toLocaleString()} Stars"><span class="star-icon">★</span>${fmt(d.s)}</span>
         ${wkHtml}
-        <button class="copy-btn" type="button" data-copy="${esc(d.full)}">複製名稱</button>
+        <div class="item-actions">
+          <button class="example-toggle" type="button" aria-expanded="false">看範例 ▾</button>
+          <button class="copy-btn" type="button" data-copy="${esc(d.full)}">複製名稱</button>
+        </div>
+      </div>
+      <div class="example-drawer" hidden>
+        <div>
+          <div class="ex-block-head">
+            <span class="ex-label">實戰對話範例（Prompt）</span>
+            <button class="copy-btn" type="button" data-copy="${esc(ex.prompt)}">複製範例</button>
+          </div>
+          <p class="ex-prompt">${esc(ex.prompt)}</p>
+        </div>
+        <div>
+          <div class="ex-block-head">
+            <span class="ex-label">快速安裝 / 取得方式</span>
+          </div>
+          ${installHtml}
+        </div>
+        ${tipHtml}
       </div>
     </article>
   `;
@@ -1476,6 +1633,17 @@ $("list").addEventListener("click", async e => {
     curCat = "all";
     try { localStorage.setItem("skcat", "all"); } catch (err) {}
     render();
+    return;
+  }
+  const toggle = e.target.closest(".example-toggle");
+  if (toggle) {
+    const item = toggle.closest(".ledger-item");
+    const drawer = item && item.querySelector(".example-drawer");
+    if (!drawer) return;
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    toggle.textContent = expanded ? "看範例 ▾" : "收合範例 ▴";
+    drawer.hidden = expanded;
     return;
   }
   const btn = e.target.closest(".copy-btn");

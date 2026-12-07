@@ -44,6 +44,8 @@ def main():
 
     # 網頁
     wk = week_change(stars)
+    ex_path = ROOT / "data" / "examples.json"
+    examples = json.loads(ex_path.read_text(encoding="utf-8")) if ex_path.exists() else {}
     tpl = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
     C = {c["id"]: [c["name"], c["desc"], c["color"]] for c in cats}
     D = [[r["repo"], r["stars"], r["category"], r["desc"]] for r in rows]
@@ -51,6 +53,7 @@ def main():
         tpl.replace("/*CATEGORIES*/{}", json.dumps(C, ensure_ascii=False))
         .replace("/*SKILLS*/[]", json.dumps(D, ensure_ascii=False))
         .replace("/*WEEKLY*/{}", json.dumps(wk, ensure_ascii=False))
+        .replace("/*EXAMPLES*/{}", json.dumps(examples, ensure_ascii=False))
         .replace("/*DATE*/", date_zh)
     )
     (ROOT / "docs").mkdir(exist_ok=True)
