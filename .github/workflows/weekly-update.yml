@@ -1,0 +1,55 @@
+name: 每週自動更新星數與排行榜
+
+on:
+  schedule:
+    # 每週一 01:00 UTC（台灣時間 09:00）自動執行
+    - cron: "0 1 * * 1"
+  # 支援於 GitHub Actions 頁面隨時手動觸發
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-ranking-update
+  cancel-in-progress: false
+
+jobs:
+  update-ranking:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Taipei
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: 簽出程式碼
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 設定 Python 環境
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 抓取最新 GitHub 星數
+        run: python scripts/update_stars.py
+
+      - name: 重新建置互動網頁與 RANKING.md
+        run: python scripts/build.py
+
+      - name: 提交並推送更新至 main 分支
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/stars.json data/history/ docs/index.html RANKING.md
+
+          if git diff --cached --quiet; then
+            echo "本次沒有資料變動，略過提交。"
+            exit 0
+          fi
+
+          TODAY=$(date +%Y-%m-%d)
+          git commit -m "chore: 每週自動更新星數與排行榜 (${TODAY})"
+          git push origin main
